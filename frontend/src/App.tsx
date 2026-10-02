@@ -24,6 +24,7 @@ const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
 const PDFPreview = lazy(() => import("./pages/PDFPreview"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const GSTRUpload = lazy(() => import("./pages/GSTRUpload"));
 const GSTReconciliation = lazy(() => import("./pages/GSTReconciliation"));
 const Clients = lazy(() => import("./pages/Clients"));
@@ -138,7 +139,8 @@ const App = () => {
                 path="/pdf-preview" 
                 element={<ProtectedRoute><PDFPreview /></ProtectedRoute>} 
               />
-
+              />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

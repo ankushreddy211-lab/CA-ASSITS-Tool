@@ -40,10 +40,18 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Legal</h4>
             <ul className="space-y-2">
-              {["Privacy Policy", "Terms of Service", "Refund Policy"].map((link) => (
+              <li>
+                <Link
+                  to="/privacy"
+                  className="text-primary-foreground/70 hover:text-primary-foreground text-sm transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              {["Terms of Service", "Refund Policy"].map((link) => (
                 <li key={link}>
                   <a
-                    href="#"
+                    href="/privacy"
                     className="text-primary-foreground/70 hover:text-primary-foreground text-sm transition-colors"
                   >
                     {link}
