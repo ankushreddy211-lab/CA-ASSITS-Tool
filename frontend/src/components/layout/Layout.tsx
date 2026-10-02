@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom"; // 👈 Required to track th
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import { supabase } from "@/lib/supabase";
+import { PolicyBanner } from "@/components/ui/PolicyBanner";
 
 interface LayoutProps {
   children: ReactNode;
@@ -46,6 +47,7 @@ const Layout = ({ children, session: propSession }: LayoutProps) => {
       </main>
       
       <Footer />
+      <PolicyBanner />
     </div>
   );
 };
