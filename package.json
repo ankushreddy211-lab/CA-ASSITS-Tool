@@ -1,8 +1,0 @@
-{
-  "dependencies": {
-    "exceljs": "^4.4.0",
-    "file-saver": "^2.0.5",
-    "jspdf": "^4.0.0",
-    "jspdf-autotable": "^5.0.7"
-  }
-}

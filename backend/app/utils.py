@@ -1,15 +1,17 @@
+import pandas as pd
+from datetime import datetime
+
+
 def normalize_voucher_date(val):
+    if val is None or str(val).strip().lower() in ["nan", "n/a", "", "none"]:
+        return None
     try:
-        dt = pd.to_datetime(val, errors="coerce")
-
+        dt = pd.to_datetime(val, errors="coerce", format="mixed", dayfirst=True)
         if pd.isna(dt):
-            return "1900-01-01"
-
-        # Block future dates (your bug)
-        if dt.year > 2025:
-            return "1900-01-01"
-
+            return None
+        current_year = datetime.now().year
+        if dt.year < 2000 or dt.year > current_year + 1:
+            return None
         return dt.strftime("%Y-%m-%d")
-
-    except:
-        return "1900-01-01"
+    except Exception:
+        return None

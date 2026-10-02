@@ -1,0 +1,11 @@
+voucher_date,voucher_no,ledger_name,party_name,dr,cr,payment_mode,tds_deducted,related_party,transaction_type,due_date,deposit_date
+4/5/2025,V001,Office Expenses,ABC Traders,15000,0,CASH,NO,NO,EXPENSE,,
+4/6/2025,V002,Contractor Charges,XYZ Services,500000,0,BANK,NO,NO,TDS_PAYMENT,,
+4/7/2025,V003,Professional Fees,Director Consultant,200000,0,BANK,NO,YES,TDS_PAYMENT,,
+4/8/2025,V004,PF Payable,EPFO,85000,0,BANK,YES,NO,PF,5/15/2025,7/1/2025
+4/9/2025,V005,ESI Payable,ESIC,45000,0,BANK,YES,NO,ESI,5/15/2025,6/30/2025
+4/10/2025,V006,Loan From Director,Director A,0,300000,CASH,NO,YES,LOAN_RECEIVED,,
+4/11/2025,V007,Loan Repaid,Director A,250000,0,CASH,NO,YES,LOAN_REPAID,,
+4/12/2025,V008,GST Payable,GST Department,120000,0,BANK,NO,NO,GST,5/20/2025,
+4/13/2025,V009,Rent Expense,Landlord A,8000,0,CASH,NO,NO,EXPENSE,,
+4/14/2025,V010,Office Expenses,Stationery World,11000,0,CASH,NO,NO,EXPENSE,,

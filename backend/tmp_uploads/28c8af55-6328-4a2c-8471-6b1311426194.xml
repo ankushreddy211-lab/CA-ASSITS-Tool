@@ -1,0 +1,1769 @@
+<ENVELOPE>
+  <HEADER>
+    <TALLYREQUEST>Import Data</TALLYREQUEST>
+  </HEADER>
+  <BODY>
+    <IMPORTDATA>
+      <REQUESTDESC>
+        <REPORTNAME>All Masters &amp; Vouchers</REPORTNAME>
+        <STATICVARIABLES>
+          <SVCURRENTCOMPANY>ABC Manufacturing Pvt Ltd</SVCURRENTCOMPANY>
+        </STATICVARIABLES>
+      </REQUESTDESC>
+      <REQUESTDATA>
+
+        <!-- ==================================================================== -->
+        <!-- 1. GROUPS MASTER                                                     -->
+        <!-- ==================================================================== -->
+        <GROUP NAME="Direct Expenses" PARENT="Expenses"/>
+        <GROUP NAME="Indirect Expenses" PARENT="Expenses"/>
+        <GROUP NAME="Duties &amp; Taxes" PARENT="Current Liabilities"/>
+        <GROUP NAME="Provisions" PARENT="Current Liabilities"/>
+        <GROUP NAME="Unsecured Loans" PARENT="Loans (Liability)"/>
+        <GROUP NAME="Sundry Creditors (MSME)" PARENT="Sundry Creditors"/>
+        <GROUP NAME="Sundry Creditors (Related Parties)" PARENT="Sundry Creditors"/>
+
+        <!-- ==================================================================== -->
+        <!-- 2. LEDGERS MASTER                                                    -->
+        <!-- ==================================================================== -->
+        <!-- Cash & Bank -->
+        <LEDGER NAME="Cash" PARENT="Cash-in-Hand"/>
+        <LEDGER NAME="Petty Cash" PARENT="Cash-in-Hand"/>
+        <LEDGER NAME="HDFC Bank - CA" PARENT="Bank Accounts"/>
+        <LEDGER NAME="ICICI Bank - CA" PARENT="Bank Accounts"/>
+
+        <!-- Sales & Purchase -->
+        <LEDGER NAME="Sales Account" PARENT="Sales Accounts"/>
+        <LEDGER NAME="Purchase Account" PARENT="Purchase Accounts"/>
+
+        <!-- Expense Ledgers - Sec 40A(3), 40A(3A), 40A(2)(b) -->
+        <LEDGER NAME="General Freight &amp; Transport Expense" PARENT="Direct Expenses"/>
+        <LEDGER NAME="Office Maintenance &amp; Miscellaneous Expense" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Raw Material Freight Expense" PARENT="Direct Expenses"/>
+        <LEDGER NAME="Director Remuneration - Technical Services" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Rent Expense - Director Relative" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Job Work Charges - Partner Firm" PARENT="Direct Expenses"/>
+        <LEDGER NAME="Consultancy Expense - Related Concern" PARENT="Indirect Expenses"/>
+
+        <!-- TDS Expense Ledgers - Sec 40(a)(ia) -->
+        <LEDGER NAME="Contractor Expenses (194C)" PARENT="Direct Expenses"/>
+        <LEDGER NAME="Professional Fees Expense (194J)" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Sales Commission Expense (194H)" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Factory &amp; Office Rent Expense (194I)" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Unsecured Loan Interest Expense (194A)" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Bulk Raw Material Purchase (194Q)" PARENT="Purchase Accounts"/>
+
+        <!-- Statutory Duties & Taxes / Liabilities - Sec 43B & TDS -->
+        <LEDGER NAME="TDS Payable - Sec 194C" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="TDS Payable - Sec 194J" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="TDS Payable - Sec 194H" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="TDS Payable - Sec 194I" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="TDS Payable - Sec 194A" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="TDS Payable - Sec 194Q" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="GST Output Account" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="GST RCM Liability" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="GST Interest Payable" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="GST Late Fee Payable" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="Professional Tax Payable" PARENT="Duties &amp; Taxes"/>
+        <LEDGER NAME="Municipal Tax Payable" PARENT="Duties &amp; Taxes"/>
+
+        <!-- Statutory Welfare / Employee Provisions - Sec 36(1)(va) & Sec 43B -->
+        <LEDGER NAME="Employee Contribution to PF Payable" PARENT="Provisions"/>
+        <LEDGER NAME="Employee Contribution to ESI Payable" PARENT="Provisions"/>
+        <LEDGER NAME="Employer Contribution to PF Payable" PARENT="Provisions"/>
+        <LEDGER NAME="Employer Contribution to ESI Payable" PARENT="Provisions"/>
+        <LEDGER NAME="Staff Salary Payable" PARENT="Provisions"/>
+        <LEDGER NAME="Bonus Payable" PARENT="Provisions"/>
+        <LEDGER NAME="Leave Encashment Payable" PARENT="Provisions"/>
+        <LEDGER NAME="Bank Term Loan Interest Payable" PARENT="Provisions"/>
+
+        <!-- Expenses corresponding to Provisions -->
+        <LEDGER NAME="Employer PF Contribution Expense" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Employer ESI Contribution Expense" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Bonus Expense" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Leave Encashment Expense" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Bank Interest Expense" PARENT="Indirect Expenses"/>
+
+        <!-- Loans & Borrowings - Sec 269SS & 269T -->
+        <LEDGER NAME="Unsecured Loan - Rajesh Sharma" PARENT="Unsecured Loans"/>
+        <LEDGER NAME="Unsecured Loan - Vikram Verma" PARENT="Unsecured Loans"/>
+        <LEDGER NAME="Unsecured Loan - Anita Gupta" PARENT="Unsecured Loans"/>
+        <LEDGER NAME="Unsecured Loan - Suresh Mehta" PARENT="Unsecured Loans"/>
+
+        <!-- Sundry Debtors & Creditors - Sec 269ST, 43B(h), Related Parties -->
+        <LEDGER NAME="Apex Retailers (Customer)" PARENT="Sundry Debtors"/>
+        <LEDGER NAME="Beacon Enterprises (Customer)" PARENT="Sundry Debtors"/>
+        <LEDGER NAME="Zenith Logistics (Transporter)" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Omni Logistics (Transporter)" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="MicroTech Precision (MSME Vendor 15-Day)" PARENT="Sundry Creditors (MSME)"/>
+        <LEDGER NAME="SmallScale Components (MSME Vendor 45-Day)" PARENT="Sundry Creditors (MSME)"/>
+        <LEDGER NAME="Standard Tools Corp (Non-MSME Vendor)" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Legacy Trade Suppliers" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Sharma &amp; Sons (Related Concern)" PARENT="Sundry Creditors (Related Parties)"/>
+        <LEDGER NAME="Mr. Rajesh Sharma (Director)" PARENT="Sundry Creditors (Related Parties)"/>
+        <LEDGER NAME="Mrs. Sunita Sharma (Director Relative)" PARENT="Sundry Creditors (Related Parties)"/>
+        <LEDGER NAME="Verma Enterprises (Partner Firm)" PARENT="Sundry Creditors (Related Parties)"/>
+
+        <!-- Contractors, Professionals & Vendors for TDS testing -->
+        <LEDGER NAME="BuildFast Contractors" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Rapid Logistics" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Ace Legal Associates" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="ProTech Consultants" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Global Marketing Agency" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Star Commission Agents" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Commercial Real Estate Inc" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Prime Industrial Estates" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Capital Finance Ltd" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Urban Credit Corp" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Mega Raw Materials Supplier" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="Ultra Steel Suppliers" PARENT="Sundry Creditors"/>
+
+
+        <!-- ==================================================================== -->
+        <!-- 3. VOUCHERS                                                          -->
+        <!-- ==================================================================== -->
+
+      
+
+        <!-- VCH 01: PASS - Cash payment <= 10,000 -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240405">
+          <VOUCHERNUMBER>PAY-40A3-01</VOUCHERNUMBER>
+          <DATE>20240405</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Office stationery and tea expenses paid in cash below 10,000 limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Maintenance &amp; Miscellaneous Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-8500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>8500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 02: FAIL - Cash payment > 10,000 (Non-Transporter Violation) -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240410">
+          <VOUCHERNUMBER>PAY-40A3-02</VOUCHERNUMBER>
+          <DATE>20240410</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Office repairs and painting paid in cash exceeding statutory 10000 limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Maintenance &amp; Miscellaneous Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-28500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>28500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 03: PASS - Transporter Cash Payment <= 35,000 -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240415">
+          <VOUCHERNUMBER>PAY-40A3-03</VOUCHERNUMBER>
+          <DATE>20240415</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Freight payment to Zenith Logistics in cash within 35000 transporter limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>General Freight &amp; Transport Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-32000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>32000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 04: FAIL - Transporter Cash Payment > 35,000 -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240418">
+          <VOUCHERNUMBER>PAY-40A3-04</VOUCHERNUMBER>
+          <DATE>20240418</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Freight payment to Omni Logistics in cash exceeding 35000 transporter limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>General Freight &amp; Transport Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-48000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>48000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 05 & 06: SPLIT PAYMENT SCENARIO (Same Day, Same Party, Exceeding 10,000 Total) -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240422">
+          <VOUCHERNUMBER>PAY-40A3-05A</VOUCHERNUMBER>
+          <DATE>20240422</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Split cash payment 1 for office maintenance</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Maintenance &amp; Miscellaneous Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-7000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>7000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240422">
+          <VOUCHERNUMBER>PAY-40A3-05B</VOUCHERNUMBER>
+          <DATE>20240422</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Split cash payment 2 for office maintenance to same party on same day</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Maintenance &amp; Miscellaneous Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-6500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>6500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 07: PASS - Rule 6DD Exempt Cash Payment (Bank Closed / Remote Area Freight) -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240425">
+          <VOUCHERNUMBER>PAY-40A3-06</VOUCHERNUMBER>
+          <DATE>20240425</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Cash paid for raw material procurement at remote forest depot under Rule 6DD clause e</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Raw Material Freight Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-65000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>65000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+        
+
+        <!-- VCH 08: PASS - Bank payment clearing legacy liability -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240502">
+          <VOUCHERNUMBER>PAY-40A3A-01</VOUCHERNUMBER>
+          <DATE>20240502</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Payment made via banking channel to clear prior year accrued expense</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Legacy Trade Suppliers</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-150000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>150000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 09: FAIL - Cash payment > 10,000 clearing prior year accrued liability -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240505">
+          <VOUCHERNUMBER>PAY-40A3A-02</VOUCHERNUMBER>
+          <DATE>20240505</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Cash payment made to clear prior year accrued trade liability exceeding 10000</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Legacy Trade Suppliers</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+        
+
+        <!-- VCH 10: PASS - Reasonable payment to Director at Fair Value -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240510">
+          <VOUCHERNUMBER>JRN-40A2B-01</VOUCHERNUMBER>
+          <DATE>20240510</DATE>
+          <NARRATION>Director technical fee provision at fair market rate</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Director Remuneration - Technical Services</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-100000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Mr. Rajesh Sharma (Director)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>100000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 11: FAIL - Excessive payment to Director Relative (Excess portion = 1,20,000) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240515">
+          <VOUCHERNUMBER>JRN-40A2B-02</VOUCHERNUMBER>
+          <DATE>20240515</DATE>
+          <NARRATION>Rent booked to Director Relative at 220000 vs Fair Value of 100000</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Rent Expense - Director Relative</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-220000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Mrs. Sunita Sharma (Director Relative)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>220000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 12: FAIL - Excessive Job Work payment to Partner Firm (Excess portion = 1,50,000) -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20240520">
+          <VOUCHERNUMBER>PUR-40A2B-03</VOUCHERNUMBER>
+          <DATE>20240520</DATE>
+          <PARTYLEDGERNAME>Verma Enterprises (Partner Firm)</PARTYLEDGERNAME>
+          <NARRATION>Job work charges credited to partner firm at 450000 vs Fair Value of 300000</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Job Work Charges - Partner Firm</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-450000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Verma Enterprises (Partner Firm)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>450000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 13: FAIL - Unreasonable Consultancy Fee to Related Concern (Excess portion = 2,00,000) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240525">
+          <VOUCHERNUMBER>JRN-40A2B-04</VOUCHERNUMBER>
+          <DATE>20240525</DATE>
+          <NARRATION>Consultancy expense booked to related concern at 500000 vs Fair Value of 300000</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Consultancy Expense - Related Concern</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-500000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Sharma &amp; Sons (Related Concern)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>500000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+   
+
+        <!-- VCH 14: PASS - Cash Loan Accepted Below Threshold (< 20,000) -->
+        <VOUCHER VCHTYPE="Receipt" DATE="20240601">
+          <VOUCHERNUMBER>RCT-269SS-01</VOUCHERNUMBER>
+          <DATE>20240601</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Small cash loan accepted below 20000 limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-15000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Unsecured Loan - Rajesh Sharma</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>15000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 15: FAIL - Cash Loan Accepted Above Threshold (>= 20,000) -->
+        <VOUCHER VCHTYPE="Receipt" DATE="20240605">
+          <VOUCHERNUMBER>RCT-269SS-02</VOUCHERNUMBER>
+          <DATE>20240605</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>High value cash loan accepted breaching section 269SS threshold limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Unsecured Loan - Vikram Verma</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+       
+
+        <!-- VCH 16: PASS - Single Cash Receipt Below Limit (< 2,00,000) -->
+        <VOUCHER VCHTYPE="Receipt" DATE="20240610">
+          <VOUCHERNUMBER>RCT-269ST-01</VOUCHERNUMBER>
+          <DATE>20240610</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Cash sale receipt below 200000 limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-145000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Apex Retailers (Customer)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>145000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 17: FAIL - Single Cash Receipt >= 2,00,000 -->
+        <VOUCHER VCHTYPE="Receipt" DATE="20240615">
+          <VOUCHERNUMBER>RCT-269ST-02</VOUCHERNUMBER>
+          <DATE>20240615</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Single cash receipt breaching 200000 ceiling governed under Section 269ST</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-350000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Beacon Enterprises (Customer)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>350000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 18 & 19: FAIL - Split Cash Receipts for Single Transaction Totaling >= 2,00,000 -->
+        <VOUCHER VCHTYPE="Receipt" DATE="20240620">
+          <VOUCHERNUMBER>RCT-269ST-03A</VOUCHERNUMBER>
+          <DATE>20240620</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Split cash receipt 1 for invoice INV-1002</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Apex Retailers (Customer)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Receipt" DATE="20240620">
+          <VOUCHERNUMBER>RCT-269ST-03B</VOUCHERNUMBER>
+          <DATE>20240620</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Split cash receipt 2 for same invoice INV-1002 totaling 230000 breaching sec 269ST</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-110000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Apex Retailers (Customer)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>110000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+   
+
+        <!-- VCH 20: PASS - Bank Repayment of Loan -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240701">
+          <VOUCHERNUMBER>PAY-269T-01</VOUCHERNUMBER>
+          <DATE>20240701</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Unsecured loan repaid via banking channels safely</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Unsecured Loan - Anita Gupta</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-100000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>100000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 21: FAIL - Cash Repayment of Loan >= 20,000 -->
+        <VOUCHER VCHTYPE="Payment" DATE="20240705">
+          <VOUCHERNUMBER>PAY-269T-02</VOUCHERNUMBER>
+          <DATE>20240705</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Cash loan repayment breaching statutory threshold ceiling of 20000 governed u/s 269T</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Unsecured Loan - Suresh Mehta</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-85000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>85000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+      
+
+        
+
+        <!-- VCH 22: 194C PASS - Deducted & Paid Timely (Before ITR Due Date) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240430">
+          <VOUCHERNUMBER>JRN-194C-01</VOUCHERNUMBER>
+          <DATE>20240430</DATE>
+          <NARRATION>Contractor bill booked with proper TDS deduction u/s 194C</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Contractor Expenses (194C)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-200000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>BuildFast Contractors</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>196000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194C</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>4000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240505">
+          <VOUCHERNUMBER>PAY-194C-01</VOUCHERNUMBER>
+          <DATE>20240505</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>TDS 194C paid to Government Treasury on time</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194C</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-4000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>4000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 23: 194C FAIL - No TDS Deducted At All -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240510">
+          <VOUCHERNUMBER>JRN-194C-02</VOUCHERNUMBER>
+          <DATE>20240510</DATE>
+          <NARRATION>Contractor bill credited in full without deducting TDS u/s 194C - 30% Disallowance</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Contractor Expenses (194C)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-300000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Rapid Logistics</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>300000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        
+
+        <!-- VCH 24: 194J PASS - Deducted & Deposited On Time -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240531">
+          <VOUCHERNUMBER>JRN-194J-01</VOUCHERNUMBER>
+          <DATE>20240531</DATE>
+          <NARRATION>Legal fees booked with proper 10% TDS deduction u/s 194J</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Professional Fees Expense (194J)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-150000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Ace Legal Associates</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>135000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194J</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>15000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240606">
+          <VOUCHERNUMBER>PAY-194J-01</VOUCHERNUMBER>
+          <DATE>20240606</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>TDS 194J deposited on time</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194J</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-15000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>15000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 25: 194J FAIL - Late Deposit Past ITR Filing Due Date (Deposited 15-Nov-2025) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-194J-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Professional consultancy fees provision booked with TDS</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Professional Fees Expense (194J)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-400000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ProTech Consultants</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>360000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194J</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>40000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20251115">
+          <VOUCHERNUMBER>PAY-194J-02</VOUCHERNUMBER>
+          <DATE>20251115</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>TDS 194J deposited late after ITR due date triggering 30 percent disallowance</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194J</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-40000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>40000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+       
+        <!-- VCH 26: 194H PASS - Deducted & Paid Timely -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240630">
+          <VOUCHERNUMBER>JRN-194H-01</VOUCHERNUMBER>
+          <DATE>20240630</DATE>
+          <NARRATION>Commission expense booked with TDS u/s 194H</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Sales Commission Expense (194H)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-100000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Global Marketing Agency</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>95000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194H</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>5000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240705">
+          <VOUCHERNUMBER>PAY-194H-01</VOUCHERNUMBER>
+          <DATE>20240705</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>TDS 194H paid on time</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194H</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-5000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>5000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 27: 194H FAIL - No Deduction -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240731">
+          <VOUCHERNUMBER>JRN-194H-02</VOUCHERNUMBER>
+          <DATE>20240731</DATE>
+          <NARRATION>Brokerage commission credited without deducting TDS u/s 194H</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Sales Commission Expense (194H)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Star Commission Agents</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        
+
+        <!-- VCH 28: 194I PASS - Deducted & Paid Timely -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240831">
+          <VOUCHERNUMBER>JRN-194I-01</VOUCHERNUMBER>
+          <DATE>20240831</DATE>
+          <NARRATION>Factory building rent booked with 10% TDS deduction u/s 194I</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Factory &amp; Office Rent Expense (194I)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-300000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Commercial Real Estate Inc</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>270000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194I</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>30000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240905">
+          <VOUCHERNUMBER>PAY-194I-01</VOUCHERNUMBER>
+          <DATE>20240905</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>TDS 194I paid on time</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194I</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-30000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>30000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 29: 194I FAIL - Late Deposit Past Due Date -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-194I-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Office rent expense provision credited with TDS</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Factory &amp; Office Rent Expense (194I)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-500000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Prime Industrial Estates</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>450000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194I</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>50000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20251201">
+          <VOUCHERNUMBER>PAY-194I-02</VOUCHERNUMBER>
+          <DATE>20251201</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>TDS 194I paid late past statutory limit triggering 30% addback disallowance</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194I</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-50000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>50000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+        <!-- VCH 30: 194A PASS - Deducted & Paid Timely -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240930">
+          <VOUCHERNUMBER>JRN-194A-01</VOUCHERNUMBER>
+          <DATE>20240930</DATE>
+          <NARRATION>Unsecured loan interest credited with proper TDS u/s 194A</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Unsecured Loan Interest Expense (194A)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Capital Finance Ltd</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>108000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194A</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20241006">
+          <VOUCHERNUMBER>PAY-194A-01</VOUCHERNUMBER>
+          <DATE>20241006</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>TDS 194A paid on time</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194A</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 31: 194A FAIL - No Deduction -->
+        <VOUCHER VCHTYPE="Journal" DATE="20241031">
+          <VOUCHERNUMBER>JRN-194A-02</VOUCHERNUMBER>
+          <DATE>20241031</DATE>
+          <NARRATION>Interest credited to NBFC without deducting TDS u/s 194A</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Unsecured Loan Interest Expense (194A)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Urban Credit Corp</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        
+
+        <!-- VCH 32: 194Q PASS - Deducted & Paid Timely -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20241115">
+          <VOUCHERNUMBER>PUR-194Q-01</VOUCHERNUMBER>
+          <DATE>20241115</DATE>
+          <PARTYLEDGERNAME>Mega Raw Materials Supplier</PARTYLEDGERNAME>
+          <NARRATION>High value raw material purchase credited with 0.1 percent TDS u/s 194Q</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bulk Raw Material Purchase (194Q)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-6000000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Mega Raw Materials Supplier</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>5994000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194Q</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>6000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20241205">
+          <VOUCHERNUMBER>PAY-194Q-01</VOUCHERNUMBER>
+          <DATE>20241205</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>TDS 194Q paid on time</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>TDS Payable - Sec 194Q</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-6000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>6000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 33: 194Q FAIL - No TDS Deducted -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20241220">
+          <VOUCHERNUMBER>PUR-194Q-02</VOUCHERNUMBER>
+          <DATE>20241220</DATE>
+          <PARTYLEDGERNAME>Ultra Steel Suppliers</PARTYLEDGERNAME>
+          <NARRATION>High value steel purchase exceeding 50 Lakhs credited without TDS u/s 194Q</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bulk Raw Material Purchase (194Q)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-8000000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Ultra Steel Suppliers</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>8000000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+      
+
+        <!-- VCH 34: PF Employee Contribution PASS (Salary April 2024 - Due 15-May-2024, Paid 12-May-2024) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240430">
+          <VOUCHERNUMBER>JRN-PFEMP-01</VOUCHERNUMBER>
+          <DATE>20240430</DATE>
+          <NARRATION>Employee PF contribution deducted from April salary</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Staff Salary Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employee Contribution to PF Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240512">
+          <VOUCHERNUMBER>PAY-PFEMP-01</VOUCHERNUMBER>
+          <DATE>20240512</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Employee PF contribution deposited before statutory due date of 15th</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employee Contribution to PF Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 35: PF Employee Contribution FAIL (Salary May 2024 - Due 15-Jun-2024, Paid 22-Jun-2024 LATE) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240531">
+          <VOUCHERNUMBER>JRN-PFEMP-02</VOUCHERNUMBER>
+          <DATE>20240531</DATE>
+          <NARRATION>Employee PF contribution deducted from May salary</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Staff Salary Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-48000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employee Contribution to PF Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>48000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240622">
+          <VOUCHERNUMBER>PAY-PFEMP-02</VOUCHERNUMBER>
+          <DATE>20240622</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Employee PF contribution deposited LATE after 15th triggering permanent disallowance u/s 36(1)(va)</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employee Contribution to PF Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-48000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>48000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 36: ESI Employee Contribution PASS (Due 15-Jul-2024, Paid 10-Jul-2024) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240630">
+          <VOUCHERNUMBER>JRN-ESIEMP-01</VOUCHERNUMBER>
+          <DATE>20240630</DATE>
+          <NARRATION>Employee ESI contribution deducted from June salary</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Staff Salary Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employee Contribution to ESI Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240710">
+          <VOUCHERNUMBER>PAY-ESIEMP-01</VOUCHERNUMBER>
+          <DATE>20240710</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Employee ESI contribution deposited before statutory 15th deadline</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employee Contribution to ESI Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 37: ESI Employee Contribution FAIL (Due 15-Aug-2024, Paid 28-Aug-2024 LATE) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20240731">
+          <VOUCHERNUMBER>JRN-ESIEMP-02</VOUCHERNUMBER>
+          <DATE>20240731</DATE>
+          <NARRATION>Employee ESI contribution deducted from July salary</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Staff Salary Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-14000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employee Contribution to ESI Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>14000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20240828">
+          <VOUCHERNUMBER>PAY-ESIEMP-02</VOUCHERNUMBER>
+          <DATE>20240828</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Employee ESI contribution deposited late after 15th triggering permanent disallowance u/s 36(1)(va)</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employee Contribution to ESI Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-14000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>14000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+
+        <!-- 1. GST OUTPUT: PASS (Paid Before ITR Due Date 31-Oct-2025) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-GST-01</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Year end GST output liability provision booked</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Sales Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST Output Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250420">
+          <VOUCHERNUMBER>PAY-43B-GST-01</VOUCHERNUMBER>
+          <DATE>20250420</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>GST output liability cleared before ITR due date</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST Output Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 1. GST OUTPUT: FAIL (Paid After ITR Due Date 31-Oct-2025 / Paid 10-Dec-2025) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-GST-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>March GST output liability provision booked</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Sales Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST Output Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20251210">
+          <VOUCHERNUMBER>PAY-43B-GST-02</VOUCHERNUMBER>
+          <DATE>20251210</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>GST output paid late past ITR filing due date triggering Sec 43B disallowance</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST Output Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 2. GST RCM: PASS (Paid Before ITR Due Date) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-RCM-01</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>GST RCM provision accrued at year end</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>General Freight &amp; Transport Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-35000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST RCM Liability</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>35000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250518">
+          <VOUCHERNUMBER>PAY-43B-RCM-01</VOUCHERNUMBER>
+          <DATE>20250518</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>GST RCM cleared before ITR due date</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST RCM Liability</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-35000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>35000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 2. GST RCM: FAIL (Unpaid / Paid Past ITR Due Date 20-Nov-2025) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-RCM-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>GST RCM liability accrued at year end</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>General Freight &amp; Transport Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-60000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST RCM Liability</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>60000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20251120">
+          <VOUCHERNUMBER>PAY-43B-RCM-02</VOUCHERNUMBER>
+          <DATE>20251120</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>GST RCM paid late past ITR filing limit triggering disallowance u/s 43B</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST RCM Liability</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-60000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>60000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 3. GST INTEREST: PASS -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250420">
+          <VOUCHERNUMBER>PAY-43B-GSTINT-01</VOUCHERNUMBER>
+          <DATE>20250420</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>GST statutory interest paid on time</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST Interest Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>12000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 3. GST INTEREST: FAIL (Unpaid / Paid Late) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-GSTINT-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>GST statutory interest provision accrued</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Maintenance &amp; Miscellaneous Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-25000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST Interest Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>25000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 4. GST LATE FEE: PASS -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250510">
+          <VOUCHERNUMBER>PAY-43B-GSTFEE-01</VOUCHERNUMBER>
+          <DATE>20250510</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>GST late fee paid before ITR due date</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST Late Fee Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-8000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>8000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 4. GST LATE FEE: FAIL -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-GSTFEE-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>GST statutory late fee accrued at year end remains unpaid past ITR deadline</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Maintenance &amp; Miscellaneous Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-15000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>GST Late Fee Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>15000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 5. EMPLOYER PF CONTRIBUTION: PASS (Paid Before ITR Due Date 15-May-2025) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-ERPF-01</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Employer PF contribution provision for March 2025</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer PF Contribution Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-55000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer Contribution to PF Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>55000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250515">
+          <VOUCHERNUMBER>PAY-43B-ERPF-01</VOUCHERNUMBER>
+          <DATE>20250515</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Employer PF share deposited before ITR filing limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer Contribution to PF Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-55000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>55000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 5. EMPLOYER PF CONTRIBUTION: FAIL (Paid After ITR Due Date 25-Nov-2025) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-ERPF-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Employer PF contribution provision for March accrued</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer PF Contribution Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-75000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer Contribution to PF Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>75000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20251125">
+          <VOUCHERNUMBER>PAY-43B-ERPF-02</VOUCHERNUMBER>
+          <DATE>20251125</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Employer PF share deposited late past ITR due date triggering Sec 43B disallowance</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer Contribution to PF Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-75000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>75000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 6. EMPLOYER ESI CONTRIBUTION: PASS -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-ERESI-01</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Employer ESI share accrued for March 2025</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer ESI Contribution Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-16000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer Contribution to ESI Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>16000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250512">
+          <VOUCHERNUMBER>PAY-43B-ERESI-01</VOUCHERNUMBER>
+          <DATE>20250512</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Employer ESI paid before ITR filing cut-off</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer Contribution to ESI Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-16000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>16000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 6. EMPLOYER ESI CONTRIBUTION: FAIL -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-ERESI-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Employer ESI share accrued for March remains unpaid past ITR deadline</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer ESI Contribution Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-22000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Employer Contribution to ESI Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>22000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 7. BONUS TO EMPLOYEES: PASS (Paid 15-Oct-2025 Before ITR Due Date) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-BONUS-01</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Annual performance bonus provision accrued for FY 2024-25</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bonus Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-300000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bonus Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>300000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20251015">
+          <VOUCHERNUMBER>PAY-43B-BONUS-01</VOUCHERNUMBER>
+          <DATE>20251015</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Bonus paid before statutory ITR due date of 31st October</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bonus Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-300000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>300000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 7. BONUS TO EMPLOYEES: FAIL (Paid 20-Dec-2025 After ITR Due Date) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-BONUS-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Production incentive bonus provision accrued</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bonus Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-450000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bonus Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>450000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20251220">
+          <VOUCHERNUMBER>PAY-43B-BONUS-02</VOUCHERNUMBER>
+          <DATE>20251220</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Bonus paid late past ITR filing limit triggering Sec 43B disallowance</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bonus Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-450000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>450000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 8. BANK INTEREST: PASS (Paid Before ITR Due Date) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-BANKINT-01</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Term loan bank interest provision accrued for Q4</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank Interest Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank Term Loan Interest Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250625">
+          <VOUCHERNUMBER>PAY-43B-BANKINT-01</VOUCHERNUMBER>
+          <DATE>20250625</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Bank interest paid before ITR cut-off date</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank Term Loan Interest Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 8. BANK INTEREST: FAIL (Unpaid / Paid After ITR Due Date 10-Jan-2026) -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-BANKINT-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Working capital interest provision accrued remains unpaid</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank Interest Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-320000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank Term Loan Interest Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>320000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 9. LEAVE ENCASHMENT: PASS -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-LEAVE-01</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Leave encashment provision created at year end</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Leave Encashment Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-140000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Leave Encashment Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>140000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250810">
+          <VOUCHERNUMBER>PAY-43B-LEAVE-01</VOUCHERNUMBER>
+          <DATE>20250810</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Leave encashment settled before ITR filing deadline</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Leave Encashment Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-140000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>140000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 9. LEAVE ENCASHMENT: FAIL -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-LEAVE-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Leave encashment liability accrued remains unpaid past ITR due date</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Leave Encashment Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-260000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Leave Encashment Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>260000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 10. PROFESSIONAL TAX: PASS -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250430">
+          <VOUCHERNUMBER>PAY-43B-PTAX-01</VOUCHERNUMBER>
+          <DATE>20250430</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Professional tax paid before ITR cut-off limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Professional Tax Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-24000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>24000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 10. PROFESSIONAL TAX: FAIL -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-PTAX-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Professional tax provision accrued remains unpaid past ITR deadline</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Maintenance &amp; Miscellaneous Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-36000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Professional Tax Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>36000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 11. OTHER STATUTORY LIABILITY (MUNICIPAL TAX): PASS -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250520">
+          <VOUCHERNUMBER>PAY-43B-OTHTAX-01</VOUCHERNUMBER>
+          <DATE>20250520</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Factory municipal local tax paid before ITR filing limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Municipal Tax Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- 11. OTHER STATUTORY LIABILITY (MUNICIPAL TAX): FAIL -->
+        <VOUCHER VCHTYPE="Journal" DATE="20250331">
+          <VOUCHERNUMBER>JRN-43B-OTHTAX-02</VOUCHERNUMBER>
+          <DATE>20250331</DATE>
+          <NARRATION>Municipal tax assessment liability accrued remains unpaid past ITR due date</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Maintenance &amp; Miscellaneous Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-85000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Municipal Tax Payable</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>85000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+  
+
+        <!-- MSME 15-DAY AGREEMENT EXAMPLES -->
+
+        <!-- VCH 38: MSME 15-Day PASS (Invoice 01-Jan-2025, Paid 12-Jan-2025 - Within 15 Days) -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20250101">
+          <VOUCHERNUMBER>PUR-MSME15-01</VOUCHERNUMBER>
+          <DATE>20250101</DATE>
+          <PARTYLEDGERNAME>MicroTech Precision (MSME Vendor 15-Day)</PARTYLEDGERNAME>
+          <NARRATION>Precision components purchased from Micro MSME vendor</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Purchase Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>MicroTech Precision (MSME Vendor 15-Day)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250112">
+          <VOUCHERNUMBER>PAY-MSME15-01</VOUCHERNUMBER>
+          <DATE>20250112</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>MSME payment cleared within strict 15 day limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>MicroTech Precision (MSME Vendor 15-Day)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>120000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 39: MSME 15-Day FAIL (Invoice 10-Feb-2025, Paid 15-Apr-2025 - Paid in Next FY Past 15 Days) -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20250210">
+          <VOUCHERNUMBER>PUR-MSME15-02</VOUCHERNUMBER>
+          <DATE>20250210</DATE>
+          <PARTYLEDGERNAME>MicroTech Precision (MSME Vendor 15-Day)</PARTYLEDGERNAME>
+          <NARRATION>Components purchase from MSME vendor without written contract default 15 days limit applies</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Purchase Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>MicroTech Precision (MSME Vendor 15-Day)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250415">
+          <VOUCHERNUMBER>PAY-MSME15-02</VOUCHERNUMBER>
+          <DATE>20250415</DATE>
+          <PARTYLEDGERNAME>ICICI Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>Payment cleared in next FY past 15 day statutory limit triggering Sec 43B(h) disallowance for FY 24-25</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>MicroTech Precision (MSME Vendor 15-Day)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ICICI Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>250000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+
+        <!-- MSME 45-DAY AGREEMENT EXAMPLES -->
+
+        <!-- VCH 40: MSME 45-Day PASS (Invoice 01-Jan-2025, Paid 10-Feb-2025 - Within 45 Days) -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20250101">
+          <VOUCHERNUMBER>PUR-MSME45-01</VOUCHERNUMBER>
+          <DATE>20250101</DATE>
+          <PARTYLEDGERNAME>SmallScale Components (MSME Vendor 45-Day)</PARTYLEDGERNAME>
+          <NARRATION>Purchase from Small MSME vendor under 45 day written agreement</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Purchase Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>SmallScale Components (MSME Vendor 45-Day)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <VOUCHER VCHTYPE="Payment" DATE="20250210">
+          <VOUCHERNUMBER>PAY-MSME45-01</VOUCHERNUMBER>
+          <DATE>20250210</DATE>
+          <PARTYLEDGERNAME>HDFC Bank - CA</PARTYLEDGERNAME>
+          <NARRATION>MSME payment cleared within agreed 45 day statutory limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>SmallScale Components (MSME Vendor 45-Day)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank - CA</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>180000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- VCH 41: MSME 45-Day FAIL (Invoice 01-Jan-2025, Unpaid as on 31-Mar-2025 - 90 Days Overdue) -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20250101">
+          <VOUCHERNUMBER>PUR-MSME45-02</VOUCHERNUMBER>
+          <DATE>20250101</DATE>
+          <PARTYLEDGERNAME>SmallScale Components (MSME Vendor 45-Day)</PARTYLEDGERNAME>
+          <NARRATION>Purchase from Small MSME vendor under 45 day contract remains unpaid at year end past limit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Purchase Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-380000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>SmallScale Components (MSME Vendor 45-Day)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>380000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- NON-MSME CONTROL VOUCHER (Pass Control u/s 43B(h)) -->
+        <!-- VCH 42: Non-MSME Supplier (Invoice 01-Jan-2025, Unpaid at year end - Sec 43B(h) Not Applicable) -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20250101">
+          <VOUCHERNUMBER>PUR-NONMSME-01</VOUCHERNUMBER>
+          <DATE>20250101</DATE>
+          <PARTYLEDGERNAME>Standard Tools Corp (Non-MSME Vendor)</PARTYLEDGERNAME>
+          <NARRATION>Purchase from Non MSME supplier outstanding at year end. Sec 43B(h) does not apply.</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Purchase Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-500000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Standard Tools Corp (Non-MSME Vendor)</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>500000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+      </REQUESTDATA>
+    </IMPORTDATA>
+  </BODY>
+</ENVELOPE>

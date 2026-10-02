@@ -33,6 +33,7 @@ const Navbar = ({ session }: NavbarProps) => {
 
   const navLinks = [
     { name: "Home", path: "/" },
+    { name: "Clients", path: "/clients" },
     { name: "Dashboard", path: "/dashboard" },
     { name: "Pricing", path: "/pricing" },
     { name: "Contact", path: "/contact" },

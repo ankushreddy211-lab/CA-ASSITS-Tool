@@ -33,7 +33,7 @@ const AuditReviewSidebar = ({ violation, onClose, onUpdateSuccess }: AuditReview
 
   const handleSave = async () => {
     if (isCompliant === null) {
-      toast({ title: "Action Required", description: "Please mark as Compliant or Violation.", variant: "destructive" });
+      toast({ title: "Action Required", description: "Please mark as Compliant or Observation.", variant: "destructive" });
       return;
     }
 
@@ -83,29 +83,47 @@ const AuditReviewSidebar = ({ violation, onClose, onUpdateSuccess }: AuditReview
         </div>
 
         {/* Sidebar Content */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-8">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50/30">
           
-          {/* Violation Overview Card */}
           <div className="space-y-4">
-            <div className="flex justify-between items-center">
-              <Badge className="bg-primary font-black px-3 py-1">SEC {violation.section_code || violation.section}</Badge>
-              <span className="text-red-600 font-black text-xl font-mono italic">
-                ₹{violation.amount?.toLocaleString('en-IN')}
-              </span>
-            </div>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-800 border-b pb-2">Observation Summary</h3>
             
-            <div className="bg-muted/50 p-4 rounded-xl border-2 border-dashed">
-              <Label className="text-[10px] font-black uppercase text-muted-foreground">Ledger / Party Name</Label>
-              <p className="font-bold text-sm mt-1">{violation.party_name}</p>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                <Label className="text-[9px] font-bold uppercase text-slate-500">Applicable Provision</Label>
+                <p className="font-semibold text-sm text-slate-900">{violation.section_code || violation.section?.replace('SEC_', 'Section ').replace('40A3', '40A(3)').replace('40A2B', '40A(2)(b)')}</p>
+              </div>
+              <div className="space-y-1 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                <Label className="text-[9px] font-bold uppercase text-slate-500">Estimated Tax Impact</Label>
+                <p className="font-semibold text-sm text-red-600 font-mono">₹{(violation.tax_impact || violation.amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
+              </div>
             </div>
 
-            <div className="space-y-1">
-              <Label className="text-[10px] font-black uppercase text-muted-foreground">Heuristic Context</Label>
-              <p className="text-sm leading-relaxed text-foreground/80 italic">"{violation.description}"</p>
+            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+              <Label className="text-[9px] font-bold uppercase text-slate-500 border-b pb-1 block">Facts Identified</Label>
+              <div className="grid grid-cols-2 gap-y-3">
+                <div>
+                   <p className="text-[10px] text-slate-400 font-semibold uppercase">Counterparty</p>
+                   <p className="font-medium text-sm mt-0.5">{violation.party_name || "—"}</p>
+                </div>
+                <div>
+                   <p className="text-[10px] text-slate-400 font-semibold uppercase">Voucher Amount</p>
+                   <p className="font-mono text-sm mt-0.5">₹{(violation.amount || 0).toLocaleString('en-IN')}</p>
+                </div>
+                {violation.voucher_date && (
+                  <div>
+                     <p className="text-[10px] text-slate-400 font-semibold uppercase">Transaction Date</p>
+                     <p className="font-mono text-sm mt-0.5">{new Date(violation.voucher_date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-')}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="bg-blue-50/50 p-4 rounded-xl border border-blue-100 space-y-2">
+              <Label className="text-[9px] font-bold uppercase text-blue-600/70 border-b border-blue-100 pb-1 block">System Evaluation</Label>
+              <p className="text-sm leading-relaxed text-slate-700">{violation.statutory_reasoning || violation.description || "System flagged transaction for review."}</p>
             </div>
           </div>
-
-          <hr />
 
           {/* Decision Toggle */}
           <div className="space-y-3">
@@ -125,7 +143,7 @@ const AuditReviewSidebar = ({ violation, onClose, onUpdateSuccess }: AuditReview
                 onClick={() => setIsCompliant(false)}
               >
                 <AlertCircle className="w-5 h-5" />
-                <span className="font-black text-[10px] uppercase">Violation</span>
+                <span className="font-black text-[10px] uppercase">Observation</span>
               </Button>
             </div>
           </div>

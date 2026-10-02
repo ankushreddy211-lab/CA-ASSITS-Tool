@@ -1,0 +1,221 @@
+<ENVELOPE>
+  <HEADER>
+    <TALLYREQUEST>Import Data</TALLYREQUEST>
+  </HEADER>
+  <BODY>
+    <IMPORTDATA>
+      <REQUESTDESC>
+        <REPORTNAME>All Masters &amp; Vouchers</REPORTNAME>
+        <STATICVARIABLES>
+          <SVCURRENTCOMPANY>ABC Traders</SVCURRENTCOMPANY>
+        </STATICVARIABLES>
+      </REQUESTDESC>
+      <REQUESTDATA>
+
+        <!-- ================================================= -->
+        <!-- 1. GROUP & LEDGER MASTERS                         -->
+        <!-- ================================================= -->
+        <GROUP NAME="Direct Expenses" PARENT="Expenses"/>
+        <GROUP NAME="Indirect Expenses" PARENT="Expenses"/>
+
+        <LEDGER NAME="Cash" PARENT="Cash-in-Hand"/>
+        <LEDGER NAME="HDFC Bank" PARENT="Bank Accounts"/>
+        <LEDGER NAME="Bank" PARENT="Bank Accounts"/>
+        <LEDGER NAME="Sales" PARENT="Sales Accounts"/>
+        <LEDGER NAME="Purchase" PARENT="Purchase Accounts"/>
+        <LEDGER NAME="Rent Expense" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Salary Expense" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Electricity Expense" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Office Expenses" PARENT="Indirect Expenses"/>
+        <LEDGER NAME="Capital Account" PARENT="Capital Account"/>
+        <LEDGER NAME="ABC Suppliers" PARENT="Sundry Creditors"/>
+        <LEDGER NAME="XYZ Customers" PARENT="Sundry Debtors"/>
+
+        <!-- ================================================= -->
+        <!-- 2. TRANSACTIONS / VOUCHERS                        -->
+        <!-- ================================================= -->
+
+        <!-- Voucher PV001 / RV001: Capital Introduced -->
+        <VOUCHER VCHTYPE="Receipt" DATE="20250401">
+          <VOUCHERNUMBER>RV001</VOUCHERNUMBER>
+          <DATE>20250401</DATE>
+          <PARTYLEDGERNAME>Capital Account</PARTYLEDGERNAME>
+          <NARRATION>Capital Introduced / Received</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-500000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Capital Account</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>500000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher PV002 / PV003: Credit Purchase -->
+        <VOUCHER VCHTYPE="Purchase" DATE="20250402">
+          <VOUCHERNUMBER>PV002</VOUCHERNUMBER>
+          <DATE>20250402</DATE>
+          <PARTYLEDGERNAME>ABC Suppliers</PARTYLEDGERNAME>
+          <NARRATION>Purchase Goods on Credit</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Purchase</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-85000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>ABC Suppliers</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>85000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher RV002 / RV003: Cash Sales -->
+        <VOUCHER VCHTYPE="Receipt" DATE="20250403">
+          <VOUCHERNUMBER>RV002</VOUCHERNUMBER>
+          <DATE>20250403</DATE>
+          <PARTYLEDGERNAME>Cash</PARTYLEDGERNAME>
+          <NARRATION>Cash Sales Received</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-125000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Sales</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>125000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher PV004 / PV005: Rent Paid -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250405">
+          <VOUCHERNUMBER>PV004</VOUCHERNUMBER>
+          <DATE>20250405</DATE>
+          <PARTYLEDGERNAME>Rent Expense</PARTYLEDGERNAME>
+          <NARRATION>April Rent Paid via HDFC Bank</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Rent Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-18000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>HDFC Bank</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>18000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher PV006 / PV007: Salary Paid -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250406">
+          <VOUCHERNUMBER>PV006</VOUCHERNUMBER>
+          <DATE>20250406</DATE>
+          <PARTYLEDGERNAME>Salary Expense</PARTYLEDGERNAME>
+          <NARRATION>Salary April Paid via Bank</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Salary Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>45000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher PV008 / PV009: Electric Bill Paid -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250408">
+          <VOUCHERNUMBER>PV008</VOUCHERNUMBER>
+          <DATE>20250408</DATE>
+          <PARTYLEDGERNAME>Electricity Expense</PARTYLEDGERNAME>
+          <NARRATION>Electric Bill Paid via Bank</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Electricity Expense</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-3500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>3500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher PV010 / PV011: Stationery Expenses Paid -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250410">
+          <VOUCHERNUMBER>PV010</VOUCHERNUMBER>
+          <DATE>20250410</DATE>
+          <PARTYLEDGERNAME>Office Expenses</PARTYLEDGERNAME>
+          <NARRATION>Stationery Expenses Paid in Cash</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Office Expenses</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-2500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Cash</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>2500.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher RV004 / RV005: Credit Sales -->
+        <VOUCHER VCHTYPE="Sales" DATE="20250415">
+          <VOUCHERNUMBER>RV004</VOUCHERNUMBER>
+          <DATE>20250415</DATE>
+          <PARTYLEDGERNAME>XYZ Customers</PARTYLEDGERNAME>
+          <NARRATION>Credit Sale to Customer</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>XYZ Customers</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-60000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Sales</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>60000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher RV006 / RV007: Customer Payment Received -->
+        <VOUCHER VCHTYPE="Receipt" DATE="20250418">
+          <VOUCHERNUMBER>RV006</VOUCHERNUMBER>
+          <DATE>20250418</DATE>
+          <PARTYLEDGERNAME>XYZ Customers</PARTYLEDGERNAME>
+          <NARRATION>Customer Payment Received in Bank</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-60000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>XYZ Customers</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>60000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+        <!-- Voucher PV012 / PV013: Office Furniture Purchase -->
+        <VOUCHER VCHTYPE="Payment" DATE="20250420">
+          <VOUCHERNUMBER>PV012</VOUCHERNUMBER>
+          <DATE>20250420</DATE>
+          <PARTYLEDGERNAME>Purchase</PARTYLEDGERNAME>
+          <NARRATION>Office Furniture Payment via Bank</NARRATION>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Purchase</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+            <AMOUNT>-30000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+          <ALLLEDGERENTRIES.LIST>
+            <LEDGERNAME>Bank</LEDGERNAME>
+            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+            <AMOUNT>30000.00</AMOUNT>
+          </ALLLEDGERENTRIES.LIST>
+        </VOUCHER>
+
+      </REQUESTDATA>
+    </IMPORTDATA>
+  </BODY>
+</ENVELOPE>

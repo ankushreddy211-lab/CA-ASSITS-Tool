@@ -15,7 +15,7 @@ const Footer = () => {
               <span className="text-xl font-bold">Assist-CA</span>
             </Link>
             <p className="text-primary-foreground/70 text-sm">
-              Smart Statutory Audit Assistant for Chartered Accountants. Automate compliance and generate professional reports.
+              CA-controlled ledger mapping and deterministic statutory rule evaluation.
             </p>
           </div>
 

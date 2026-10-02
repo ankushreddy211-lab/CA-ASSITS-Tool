@@ -1,0 +1,13 @@
+Date,Ledger,Debit,Credit,Mode,Statutory Category,Narration
+4/1/2025,Sales - Customer A,0,150000,Bank,UNMAPPED,NEFT sales receipt
+4/2/2025,Office Rent,18000,0,Cash,SEC_40A3,Cash office rent payment
+4/3/2025,Raw Material Purchase,8500,0,Cash,SEC_40A3,Cash purchase
+4/4/2025,Transport Contractor,18500,0,Cash,SEC_40A3,Cash transport payment
+4/5/2025,Consultancy Charges,50000,0,Bank,SEC_40_A_IA,Professional consultancy fee
+4/6/2025,Cash Customer Receipt,0,250000,Cash,SEC_269ST,Cash receipt from customer
+4/7/2025,Cash Loan From Director,0,50000,Cash,SEC_269SS,Cash loan received from director
+4/8/2025,Cash Loan Repayment,25000,0,Cash,SEC_269T,Cash repayment of loan
+4/9/2025,Employee PF Contribution,12000,0,Bank,SEC_36_1_VA,Employee PF contribution deposited
+4/10/2025,Electricity Expense,22000,0,Bank,UNMAPPED,Electricity bill payment
+4/11/2025,Petty Cash Expense,4500,0,Cash,UNMAPPED,Office petty expenses
+4/12/2025,Sales - Customer B,0,95000,Bank,UNMAPPED,RTGS sales receipt

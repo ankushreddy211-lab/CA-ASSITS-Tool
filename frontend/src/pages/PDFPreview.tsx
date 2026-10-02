@@ -81,7 +81,8 @@ const PDFPreview = () => {
       if (reportError) throw reportError;
 
       // Simulate waiting for Backend processing
-      await new Promise((resolve) => setTimeout(resolve, 2500));
+      // Allow time for backend processing
+      await new Promise((resolve) => setTimeout(resolve, 500));
 
       const { data: violations } = await supabase
         .from('audit_violations')
@@ -119,14 +120,14 @@ const PDFPreview = () => {
       // 1. Map Supabase data to the Python Backend Schema
       const exportPayload = {
         findings_data: parsedData.map(item => ({
-          voucher_date: item.violation_date,
+          voucher_date: item.voucher_date,
           party_name: item.party_name,
           amount: item.amount,
-          section: item.section_code,
+          section: item.section,
           impact_amount: item.amount, 
-          exposure_type: item.section_code.includes('269') ? "PENALTY" : "DISALLOWANCE",
+          exposure_type: (item.section || '').includes('269') ? "PENALTY" : "DISALLOWANCE",
           verification_status: "pending",
-          statutory_reasoning: `Manual verification required for ${item.section_code}`
+          statutory_reasoning: `Manual verification required for ${item.section}`
         })),
         metadata_data: {
           filename: uploadedFile?.name || "Audit_Report.csv",
@@ -134,13 +135,14 @@ const PDFPreview = () => {
           total_turnover: 0, 
           disallowance_estimate: parsedData.reduce((sum, item) => sum + (item.amount || 0), 0),
           penalty_exposure: parsedData
-            .filter(i => i.section_code.includes('269'))
+            .filter(i => (i.section || '').includes('269'))
             .reduce((sum, item) => sum + (item.amount || 0), 0)
         }
       };
 
       // 2. Call your FastAPI Backend
-      const response = await fetch(`http://localhost:4000/audit/export/${format}`, {
+      const apiBase = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+      const response = await fetch(`${apiBase}/audit/export/${format}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(exportPayload),
@@ -281,11 +283,11 @@ const PDFPreview = () => {
                     <TableBody>
                       {parsedData.length > 0 ? parsedData.map((item) => (
                         <TableRow key={item.id} className="hover:bg-muted/20">
-                          <TableCell>{new Date(item.violation_date).toLocaleDateString('en-IN')}</TableCell>
+                          <TableCell>{new Date(item.voucher_date).toLocaleDateString('en-IN')}</TableCell>
                           <TableCell className="font-medium max-w-[300px]">{item.party_name}</TableCell>
                           <TableCell className="font-bold">₹{item.amount.toLocaleString('en-IN')}</TableCell>
-                          <TableCell className="text-primary font-semibold">{item.section_code}</TableCell>
-                          <TableCell>{getFlagBadge(item.risk_level)}</TableCell>
+                          <TableCell className="text-primary font-semibold">{item.section}</TableCell>
+                          <TableCell>{getFlagBadge(item.severity?.toLowerCase())}</TableCell>
                         </TableRow>
                       )) : (
                         <TableRow>
@@ -305,7 +307,7 @@ const PDFPreview = () => {
                 <div>
                   <h4 className="font-bold text-destructive">Statutory Auditor Notice</h4>
                   <p className="text-sm text-destructive/80 leading-relaxed">
-                    This automated scan identifies cash transactions exceeding limits defined under <strong>Section 269ST</strong> (Receipts) 
+                    This compliance evaluation identifies cash transactions exceeding limits defined under <strong>Section 269ST</strong> (Receipts) 
                     and <strong>Section 40A(3)</strong> (Payments). Cross-verify these against physical cash book entries before reporting in 
                     Form 3CD.
                   </p>

@@ -1,94 +1,64 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, FileText, CheckCircle } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { ArrowRight, Zap, CheckCircle, ShieldCheck } from "lucide-react";
 
 const HeroSection = () => {
-  const [data, setData] = useState({
-    totalReports: "0",
-    verifiedReports: "0",
-    activeAudits: "0",
-    latestReportName: "No recent activity"
-  });
-  const [loading, setLoading] = useState(true);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const fetchLiveStats = async () => {
-      try {
-        setLoading(true);
-        const { data: reports, error: rError } = await supabase
-          .from('audit_reports')
-          .select('id, status, filename, created_at')
-          .order('created_at', { ascending: false });
-
-        if (rError) throw rError;
-
-        const total = reports?.length || 0;
-        const verified = reports?.filter(r => r.status === 'completed').length || 0;
-        const processing = reports?.filter(r => r.status === 'scanning' || r.status === 'awaiting_mapping').length || 0;
-        const latestName = reports?.[0]?.filename || "No recent activity";
-
-        setData({
-          totalReports: `${total}`,
-          verifiedReports: `${verified}`,
-          activeAudits: `${processing}`,
-          latestReportName: latestName.length > 25 ? latestName.substring(0, 25) + '...' : latestName
-        });
-      } catch (error) {
-        console.error("Hero Sync Error:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchLiveStats();
+    setMounted(true);
   }, []);
 
   return (
-    <section className="gradient-hero relative overflow-hidden border-b border-white/5 bg-primary">
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div className="absolute top-10 left-10 w-48 h-48 bg-white rounded-full blur-[100px]" />
-        <div className="absolute bottom-10 right-10 w-64 h-64 bg-accent rounded-full blur-[100px]" />
-      </div>
+    <section className="relative overflow-hidden bg-background pt-24 pb-16 lg:pt-32 lg:pb-24 border-b">
+      {/* Background Grid & Noise */}
+      <div className="absolute inset-0 dot-grid opacity-50 mix-blend-multiply dark:mix-blend-lighten pointer-events-none" />
+      <div className="absolute inset-0 noise-overlay pointer-events-none" />
+      
+      {/* Glowing Orbs */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[120px] translate-y-1/2 pointer-events-none" />
 
-      <div className="container mx-auto px-6 py-12 lg:py-20 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid lg:grid-cols-12 gap-16 items-center">
           
           {/* Left Content Column */}
-          <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-white text-[10px] font-semibold uppercase tracking-wider border border-white/10">
-              <Zap className="w-3.5 h-3.5 text-yellow-400 animate-pulse" />
-              Form 3CD Compliance Intelligence
+          <div className={`lg:col-span-6 space-y-8 text-center lg:text-left stagger-children ${mounted ? 'animate-fade-in' : 'opacity-0'}`}>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider shadow-sm backdrop-blur-md">
+              <Zap className="w-4 h-4 fill-primary" />
+              <span>Form 3CD Compliance Intelligence</span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tighter uppercase">
-              Automated <br /> Form 3CD <br /> Risk Review
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black text-foreground leading-[1.05] tracking-tighter">
+              Automate <br className="hidden lg:block" />
+              <span className="gradient-text">Form 3CD</span> <br className="hidden lg:block" />
+              Risk Review.
             </h1>
 
-            <p className="text-sm md:text-base text-white/80 max-w-lg mx-auto lg:mx-0 font-medium leading-relaxed">
-              Upload ledger files and instantly identify statutory exceptions across Sections 40A(3), 40(a)(ia), 269SS, 269ST, and corresponding Income Tax compliance provisions.
+            <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+              Upload ledger files and instantly identify statutory exceptions across Sections 40A(3), 40(a)(ia), 269SS, and 269ST for seamless tax compliance.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
               <Link to="/upload">
-                <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-black uppercase tracking-widest text-xs px-8 h-12 shadow-xl rounded-xl">
-                  Start Compliance Review
-                  <ArrowRight className="ml-2 w-4 h-4" />
+                <Button size="lg" className="btn-premium text-white font-bold uppercase tracking-widest text-sm px-8 h-14 rounded-xl w-full sm:w-auto">
+                  Start Audit Analysis
+                  <ArrowRight className="ml-3 w-5 h-5" />
                 </Button>
               </Link>
             </div>
 
-            {/* 🛡️ STATUTORY TRUST INDICATORS */}
-            <div className="pt-6 grid grid-cols-2 gap-y-3 gap-x-4 max-w-md mx-auto lg:mx-0 border-t border-white/10 text-left">
+            {/* Trust Indicators */}
+            <div className="pt-8 grid grid-cols-2 gap-y-4 gap-x-6 max-w-lg mx-auto lg:mx-0 border-t pt-8">
               {[
-                "Designed for Form 3CD Workflows",
-                "Built for Indian Chartered Accountants",
-                "Structured for Income Tax Act Compliance",
-                "Encrypted Client Ledger Handling"
+                "Designed for CAs",
+                "Built for Indian Tax Laws",
+                "Instant Exception Reports",
+                "Private & Encrypted"
               ].map((trustText, i) => (
-                <div key={i} className="flex items-center gap-2 text-white/70 text-[11px] font-bold uppercase tracking-tight">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <div key={i} className="flex items-center gap-2.5 text-foreground/80 text-xs font-semibold uppercase tracking-tight">
+                  <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
                   {trustText}
                 </div>
               ))}
@@ -96,70 +66,70 @@ const HeroSection = () => {
           </div>
 
           {/* Right Visual Column */}
-<div className="lg:col-span-6 relative hidden lg:flex justify-center">
-  <div className="relative w-full max-w-[620px]">
+          <div className={`lg:col-span-6 relative hidden lg:flex justify-center ${mounted ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '200ms' }}>
+            <div className="relative w-full max-w-[640px]">
+              {/* Premium Floating Card */}
+              <div className="relative glass-card rounded-3xl shadow-card-hover border border-border/50 overflow-hidden animate-float">
+                
+                {/* Top Bar */}
+                <div className="flex items-center justify-between px-6 py-4 border-b bg-muted/30 backdrop-blur-md">
+                  <div>
+                    <p className="text-[10px] font-black tracking-[0.2em] uppercase text-primary mb-1">
+                      Platform Preview
+                    </p>
+                    <div className="flex gap-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-destructive/80" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-warning/80" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-success/80" />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                    <span className="text-[10px] font-bold text-primary uppercase tracking-wider">
+                      Live Analysis
+                    </span>
+                  </div>
+                </div>
 
-    {/* Glow */}
-    <div className="absolute -top-10 -left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
+                {/* Dashboard Image */}
+                <div className="p-4 bg-muted/10">
+                  <div className="rounded-xl overflow-hidden shadow-sm border border-border/50 bg-background/50">
+                    <img
+                      src="/screenshots/dashboard1.png"
+                      alt="Dashboard Preview"
+                      className="w-full object-cover"
+                      style={{ aspectRatio: '16/10' }}
+                    />
+                  </div>
+                </div>
 
-    {/* Main Visual Card */}
-    <div className="relative bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.35)] border border-white/20 overflow-hidden">
-
-      {/* Top Bar */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-        <div>
-          <p className="text-[10px] font-black tracking-[0.2em] uppercase text-primary">
-            Assist-CA Platform
-          </p>
-
-          <h3 className="text-lg font-bold text-slate-900 mt-1">
-            Smart Statutory Audit Workspace
-          </h3>
-        </div>
-
-        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100">
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-[10px] font-bold text-emerald-700 uppercase">
-            Live Analysis
-          </span>
-        </div>
-      </div>
-
-      {/* Image Preview */}
-      <div className="p-4 bg-slate-100">
-        <img
-          src="/screenshots/dashboard1.png"
-          alt="Assist-CA Dashboard"
-          className="w-full rounded-2xl border border-slate-200 shadow-xl"
-        />
-      </div>
-
-      {/* Bottom Stats */}
-      <div className="grid grid-cols-3 border-t border-slate-100">
-        <div className="p-5 text-center">
-          <p className="text-2xl font-black text-slate-900">40A(3)</p>
-          <p className="text-[10px] uppercase font-bold tracking-wider text-slate-500 mt-1">
-            Cash Review
-          </p>
-        </div>
-
-        <div className="p-5 text-center border-x border-slate-100">
-          <p className="text-2xl font-black text-slate-900">269ST</p>
-          <p className="text-[10px] uppercase font-bold tracking-wider text-slate-500 mt-1">
-            Receipt Tracking
-          </p>
-        </div>
-
-        <div className="p-5 text-center">
-          <p className="text-2xl font-black text-slate-900">3CD</p>
-          <p className="text-[10px] uppercase font-bold tracking-wider text-slate-500 mt-1">
-            Reporting Ready
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+                {/* Stat Grid */}
+                <div className="grid grid-cols-3 border-t bg-muted/30 backdrop-blur-md">
+                  <div className="p-5 text-center transition-colors hover:bg-muted/50 cursor-default">
+                    <p className="text-2xl font-black text-foreground">40A(3)</p>
+                    <p className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mt-1">
+                      Cash Limits
+                    </p>
+                  </div>
+                  <div className="p-5 text-center border-x transition-colors hover:bg-muted/50 cursor-default">
+                    <p className="text-2xl font-black text-foreground">269ST</p>
+                    <p className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mt-1">
+                      Receipt Rules
+                    </p>
+                  </div>
+                  <div className="p-5 text-center transition-colors hover:bg-muted/50 cursor-default">
+                    <p className="text-2xl font-black text-foreground">3CD</p>
+                    <p className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mt-1">
+                      Export Ready
+                    </p>
+                  </div>
+                </div>
+                
+                {/* Glow Effect overlay */}
+                <div className="absolute inset-0 rounded-3xl shadow-glow-primary pointer-events-none opacity-50" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
