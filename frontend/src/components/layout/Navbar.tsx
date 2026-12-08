@@ -31,13 +31,7 @@ const Navbar = ({ session }: NavbarProps) => {
     return reportId ? `${path}?reportId=${reportId}` : path;
   };
 
-  const navLinks = [
-    { name: "Home", path: "/" },
-    { name: "Clients", path: "/clients" },
-    { name: "Dashboard", path: "/dashboard" },
-    { name: "Pricing", path: "/pricing" },
-    { name: "Contact", path: "/contact" },
-  ];
+  const navLinks: { name: string, path: string }[] = [];
 
   return (
     <nav className="sticky top-0 z-50 bg-card/95 backdrop-blur-md shadow-navbar border-b border-border/50">
@@ -68,25 +62,7 @@ const Navbar = ({ session }: NavbarProps) => {
 
           {/* Desktop CTA / Auth State */}
           <div className="hidden md:flex items-center gap-4">
-            {session ? (
-              <div className="flex items-center gap-3">
-                <span className="text-xs text-muted-foreground hidden lg:inline-block">
-                  {session.user?.email}
-                </span>
-                <Button variant="destructive" size="sm" onClick={handleLogout} className="gap-2">
-                  <LogOut className="w-4 h-4" /> Logout
-                </Button>
-              </div>
-            ) : (
-              <>
-                <Link to="/login">
-                  <Button variant="outline" size="sm">Login</Button>
-                </Link>
-                <Link to="/signup">
-                  <Button size="sm" className="gradient-hero border-none text-white shadow-lg">Start Free Trial</Button>
-                </Link>
-              </>
-            )}
+            {/* Login/Signup removed */}
           </div>
 
           {/* Mobile Menu Button */}
@@ -113,20 +89,7 @@ const Navbar = ({ session }: NavbarProps) => {
               ))}
               
               <div className="pt-4 mt-2 border-t flex flex-col gap-3">
-                {session ? (
-                  <Button variant="destructive" className="w-full justify-start" onClick={handleLogout}>
-                    <LogOut className="w-4 h-4 mr-2" /> Logout
-                  </Button>
-                ) : (
-                  <>
-                    <Link to="/login" onClick={() => setIsOpen(false)}>
-                      <Button variant="outline" className="w-full">Login</Button>
-                    </Link>
-                    <Link to="/signup" onClick={() => setIsOpen(false)}>
-                      <Button className="w-full">Start Free Trial</Button>
-                    </Link>
-                  </>
-                )}
+                {/* Login/Signup removed */}
               </div>
             </div>
           </div>

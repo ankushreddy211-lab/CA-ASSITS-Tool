@@ -40,6 +40,6 @@ def get_tenant_db(user: UserIdentity = Depends(get_current_user)) -> TenantIsola
     # Return the secure wrapper
     return TenantIsolatedDatabase(client, user.tenant_id)
 
-def get_supabase() -> Client:
-    """Legacy V1 shim to prevent ImportError on old routes."""
-    return create_client(SUPABASE_URL, SUPABASE_KEY)
+def get_supabase():
+    from app.local_supabase import LocalSupabaseClient
+    return LocalSupabaseClient()

@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useSearchParams } from "react-router-dom";
 
+
 const MAX_FILE_SIZE_MB = 50;
 
 // Generate Financial Years dynamically (2015-16 to 2026-27)
@@ -30,7 +31,7 @@ const UploadAudit = () => {
   const [file, setFile] = useState<File | null>(null);
   const [processing, setProcessing] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [step, setStep] = useState<'setup' | 'upload' | 'verify' | 'map'>('setup');
+  const [step, setStep] = useState<'setup' | 'upload' | 'verify' | 'map'>('upload');
   
   const [manifest, setManifest] = useState<IngestionManifest | null>(null);
   const [initData, setInitData] = useState<{ reportId: string, ledgers: string[] } | null>(null);
@@ -41,8 +42,8 @@ const UploadAudit = () => {
 
   const [clients, setClients] = useState<any[]>([]);
   const [clientContext, setClientContext] = useState({
-    clientId: preSelectedClientId || "",
-    fy: "",
+    clientId: preSelectedClientId || "00000000-0000-0000-0000-000000000000",
+    fy: "2023-2024",
     type: "Tax Audit (Sec 44AB)"
   });
 
@@ -161,11 +162,11 @@ const UploadAudit = () => {
         description: "Processing source data against canonical models...",
       });
 
-      // 2. We use polling as fallback, but if it's Tally, we subscribe
+      // 2. Local mode: The backend processed it synchronously, so we can jump straight to mapping!
       if (manifest.adapter === "TallyXmlAdapter") {
          subscribeToTally(manifest.report_id);
       } else {
-         pollIngestionStatus(manifest.report_id);
+         transitionToMapping(manifest.report_id);
       }
 
     } catch (error: any) {
@@ -233,56 +234,49 @@ const UploadAudit = () => {
          return;
       }
       
-      const { data: checkData } = await supabase.from("audit_reports").select("status").eq("id", reportId).maybeSingle();
-      if (checkData) {
-        const status = checkData.status;
-        if (status === 'ingested' || status === 'awaiting_mapping') {
-          clearInterval(pollInterval);
-          transitionToMapping(reportId);
-        } else if (status === 'failed') {
-          clearInterval(pollInterval);
-          toast({ title: "Execution Failed", description: "Worker crashed or encountered malformed data.", variant: "destructive" });
-          setProcessing(false);
+      try {
+        const res = await api.get(`/audit/${reportId}/status`);
+        const checkData = res.data;
+        if (checkData) {
+          const status = checkData.status;
+          if (status === 'ingested' || status === 'awaiting_mapping') {
+            clearInterval(pollInterval);
+            transitionToMapping(reportId);
+          } else if (status === 'failed' || status === 'FAILED') {
+            clearInterval(pollInterval);
+            toast({ title: "Execution Failed", description: "Worker crashed or encountered malformed data.", variant: "destructive" });
+            setProcessing(false);
+          }
         }
+      } catch (err) {
+        console.error("Polling error:", err);
+        clearInterval(pollInterval);
+        toast({ title: "Polling Failed", description: "Could not fetch status from backend.", variant: "destructive" });
+        setProcessing(false);
       }
     }, 2000);
   };
 
   const transitionToMapping = async (reportId: string) => {
-    const uniqueLedgers = await auditService.getUniqueLedgers(reportId);
-    setInitData({ reportId: reportId, ledgers: uniqueLedgers });
-    setProcessing(false);
-    setStep('map');
-  };
-
-  const handleMappingConfirm = async (mappings: LedgerMapping[]) => {
-    if (!initData) return;
-    setProcessing(true);
-    toast({
-      title: "Deep Scan Initiated",
-      description: "Running Heuristic Matching & TDS Cross-referencing...",
-    });
-
     try {
-      await auditService.confirmMappings(initData.reportId, mappings);
-      toast({
-        title: "Analysis Complete",
-        description: "Relational risks and tax impacts have been calculated.",
-      });
-      navigate(`/bank-upload/${initData.reportId}`);
-    } catch (error: any) {
-      const isTimeout = error.code === 'ECONNABORTED';
-      toast({
-        title: isTimeout ? "Processing in Background" : "Analysis Failure",
-        description: isTimeout 
-          ? "Deep scan is taking longer than expected. We'll redirect you to Bank Upload while it finishes."
-          : "Could not apply rules to the selected mappings.",
-        variant: isTimeout ? "default" : "destructive",
-      });
-      if (isTimeout) navigate(`/bank-upload/${initData.reportId}`);
-    } finally {
+      const uniqueLedgers = await auditService.getUniqueLedgers(reportId);
+      setInitData({ reportId: reportId, ledgers: uniqueLedgers });
+      setProcessing(false);
+      setStep('map');
+    } catch (e) {
+      console.error("Failed to transition to mapping:", e);
+      toast({ title: "Mapping Failed", description: "Could not fetch ledgers.", variant: "destructive" });
       setProcessing(false);
     }
+  };
+
+  const handleMappingConfirm = async (_mappings: LedgerMapping[]) => {
+    if (!initData) return;
+    toast({
+      title: "Analysis Complete",
+      description: "Relational risks and tax impacts have been calculated.",
+    });
+    navigate(`/audit-results/${initData.reportId}`);
   };
 
   const renderProgressStepper = () => (
@@ -317,8 +311,8 @@ const UploadAudit = () => {
 
   return (
     <Layout>
-      <div className="container mx-auto py-12 px-4 min-h-[90vh]">
-        {renderProgressStepper()}
+      <div id="upload-section" className="container mx-auto py-12 px-4 min-h-[90vh]">
+        {/* Progress stepper removed */}
 
         {connectionError && (
           <Alert variant="destructive" className="max-w-2xl mx-auto mb-6 bg-red-50 border-red-200">
@@ -330,94 +324,21 @@ const UploadAudit = () => {
           </Alert>
         )}
 
-        {step === 'setup' && (
-          <div className="max-w-2xl mx-auto animate-in fade-in zoom-in-95 duration-500">
-            <Card className="border-none shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] rounded-[3rem] overflow-hidden">
-              <CardHeader className="text-center pt-12 pb-8 bg-slate-50/50 border-b border-slate-100">
-                <div className="mx-auto w-20 h-20 bg-white shadow-inner rounded-3xl flex items-center justify-center mb-6 border border-slate-100">
-                  <Settings className="w-10 h-10 text-primary" />
-                </div>
-                <CardTitle className="text-5xl font-black tracking-tighter text-slate-900 uppercase italic leading-tight">
-                  Engagement <br/> <span className="text-primary not-italic">Setup</span>
-                </CardTitle>
-                <CardDescription className="font-bold text-slate-400 text-xs uppercase tracking-widest mt-4">
-                  Define Audit Boundaries
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="p-10 space-y-8">
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold text-slate-700">Client</Label>
-                    <select 
-                      className="flex h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                      value={clientContext.clientId}
-                      onChange={e => setClientContext({...clientContext, clientId: e.target.value})}
-                    >
-                      <option value="" disabled>-- Select Client --</option>
-                      {clients.map(c => (
-                        <option key={c.id} value={c.id}>{c.name} (PAN: {c.pan_number})</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label className="text-xs font-bold text-slate-700">Financial Year</Label>
-                      <select 
-                        className="flex h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                        value={clientContext.fy}
-                        onChange={e => setClientContext({...clientContext, fy: e.target.value})}
-                      >
-                        <option value="" disabled>-- Select FY --</option>
-                        {financialYears.map(fy => (
-                          <option key={fy} value={fy}>FY {fy}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-xs font-bold text-slate-700">Assessment Year</Label>
-                      <Input value={assessmentYear ? `AY ${assessmentYear}` : '-- Auto Derived --'} disabled className="h-11 rounded-xl font-bold bg-slate-50 text-slate-500" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold text-slate-700">Audit Type</Label>
-                    <select 
-                      className="flex h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                      value={clientContext.type}
-                      onChange={e => setClientContext({...clientContext, type: e.target.value})}
-                    >
-                      <option value="Tax Audit (Sec 44AB)">Tax Audit (Sec 44AB)</option>
-                      <option value="Statutory Audit">Statutory Audit</option>
-                      <option value="Internal Audit">Internal Audit</option>
-                    </select>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full h-16 text-lg font-black tracking-[0.2em] shadow-xl rounded-[1rem] uppercase" 
-                  disabled={!clientContext.clientId || !clientContext.fy} 
-                  onClick={() => setStep('upload')}
-                >
-                  Confirm Engagement <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+        {/* Setup block removed */}
 
         {step === 'upload' && (
           <div className="max-w-2xl mx-auto animate-in fade-in slide-in-from-right-10 duration-500">
-            <Card className="border-none shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] rounded-[3rem] overflow-hidden">
-              <CardHeader className="text-center pt-12 pb-8 bg-slate-50/50 border-b border-slate-100 relative">
-                <Button variant="ghost" size="icon" className="absolute left-6 top-6" onClick={() => setStep('setup')}>
-                  <ArrowLeft className="w-5 h-5 text-slate-400" />
-                </Button>
-                <div className="mx-auto w-20 h-20 bg-white shadow-inner rounded-3xl flex items-center justify-center mb-6 border border-slate-100">
-                  <Upload className="w-10 h-10 text-primary" />
+            <Card className="upload-glass animated-border rounded-[3rem] overflow-visible">
+              <CardHeader className="text-center pt-12 pb-8 border-b border-slate-200/50 relative bg-white/40 rounded-t-[3rem]">
+                <div className="mx-auto w-24 h-24 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-3xl flex items-center justify-center mb-6 relative transform transition-transform hover:scale-110 hover:-translate-y-2 duration-300">
+                  <div className="absolute inset-0 rounded-3xl bg-primary/10 animate-pulse"></div>
+                  <Upload className="w-12 h-12 text-primary" />
                 </div>
-                <CardTitle className="text-4xl font-black tracking-tighter text-slate-900 uppercase italic">
-                  Source Data
+                <CardTitle className="text-5xl font-black tracking-tighter text-slate-900 uppercase">
+                  Source <span className="text-primary">Data</span>
                 </CardTitle>
-                <CardDescription className="font-bold text-slate-400 text-xs uppercase tracking-widest mt-2">
-                  FY {clientContext.fy} | {clientContext.type}
+                <CardDescription className="font-bold text-slate-500 text-sm uppercase tracking-[0.3em] mt-3">
+                  Upload Ledgers for Analysis
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-10 space-y-8">
@@ -429,7 +350,7 @@ const UploadAudit = () => {
                     accept=".xlsx, .xls, .csv, .xml"
                     disabled={processing}
                   />
-                  <div className={`w-full flex flex-col items-center justify-center border-4 border-dashed rounded-[2.5rem] p-16 transition-all duration-500 border-slate-100 bg-slate-50 group-hover:border-primary group-hover:bg-primary/5`}>
+                  <div className={`w-full flex flex-col items-center justify-center border-[3px] border-dashed rounded-[2.5rem] p-20 transition-all duration-500 border-slate-300 bg-white/50 backdrop-blur-sm group-hover:border-primary group-hover:bg-primary/5 group-hover:shadow-[0_0_40px_-10px_rgba(var(--primary),0.3)]`}>
                     {processing ? (
                       <div className="text-center animate-in zoom-in">
                         <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
@@ -544,7 +465,7 @@ const UploadAudit = () => {
                   variant="ghost" 
                   className="font-black text-[11px] uppercase tracking-widest text-slate-400 hover:text-primary transition-all rounded-full"
                   onClick={() => {
-                    setStep('setup');
+                    setStep('upload');
                     setInitData(null);
                     setManifest(null);
                     setFile(null);

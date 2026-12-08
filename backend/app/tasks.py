@@ -1,30 +1,23 @@
 import logging
 from datetime import datetime, timezone
-from worker import celery_app
+# from worker import celery_app
 from supabase import create_client
 import os
 
-from app.main import get_supabase
+from app.deps import get_supabase
 from pipeline.aggregator import run_aggregation_pipeline
 from rules.rules_engine import run_rules_engine
 from pipeline.metrics_engine import run_metrics_engine
 
 logger = logging.getLogger(__name__)
 
-@celery_app.task(bind=True, max_retries=3)
-def process_audit_pipeline(self, report_id: str):
+# @celery_app.task(bind=True, max_retries=3)
+def process_audit_pipeline(report_id: str, self=None):
     """
     Executes the entire audit calculation pipeline as a background Celery task.
     This frees up the FastAPI event loop entirely.
     """
-    SUPABASE_URL = os.getenv("SUPABASE_URL", "")
-    SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
-    
-    if not SUPABASE_URL or not SUPABASE_KEY:
-        logger.error("Missing Supabase credentials for Celery worker.")
-        return {"status": "error", "message": "Missing credentials"}
-
-    supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+    supabase = get_supabase()
 
     try:
         logger.info(f"Starting Celery Pipeline for Report: {report_id}")
@@ -56,22 +49,17 @@ def process_audit_pipeline(self, report_id: str):
         except Exception as db_err:
             logger.error(f"Failed to update error status in DB: {db_err}")
         
-        # Retry with exponential backoff if it fails (e.g. temporary DB lock)
-        raise self.retry(exc=e, countdown=10 * (self.request.retries + 1))
+        # raise self.retry(exc=e, countdown=10 * (self.request.retries + 1))
+        raise e
 
 
-@celery_app.task(bind=True, max_retries=2)
-def process_large_upload_task(self, report_id: str, file_path: str, user_id: str, ext: str):
+# @celery_app.task(bind=True, max_retries=2)
+def process_large_upload_task(report_id: str, file_path: str, user_id: str, ext: str, self=None):
     """
     Background worker for chunked parsing of huge CSV/Excel files.
     """
-    SUPABASE_URL = os.getenv("SUPABASE_URL", "")
-    SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
-    if not SUPABASE_URL or not SUPABASE_KEY:
-        logger.error("Missing credentials for worker.")
-        return
-        
-    supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+    from app.local_supabase import LocalSupabaseClient
+    supabase = LocalSupabaseClient()
     
     # We must mark it as processing
     supabase.table("audit_reports").update({"status": "processing"}).eq("id", report_id).execute()
@@ -93,7 +81,7 @@ def process_large_upload_task(self, report_id: str, file_path: str, user_id: str
         report_context = report_res.data[0]
         report_context["report_id"] = report_id
         
-        from app.adapters.registry import AdapterRegistry
+        from app.adapters import AdapterRegistry
         
         try:
             adapter = AdapterRegistry.get_adapter(file_path, report_context)
@@ -230,4 +218,5 @@ def process_large_upload_task(self, report_id: str, file_path: str, user_id: str
         if isinstance(e, ValueError) or isinstance(e, FileNotFoundError):
             return {"status": "failed", "message": str(e)}
             
-        raise self.retry(exc=e, countdown=5)
+        # raise self.retry(exc=e, countdown=5)
+        raise e

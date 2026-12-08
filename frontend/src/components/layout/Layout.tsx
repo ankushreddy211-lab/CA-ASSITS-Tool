@@ -46,8 +46,7 @@ const Layout = ({ children, session: propSession }: LayoutProps) => {
         {children}
       </main>
       
-      <Footer />
-      <PolicyBanner />
+      {/* Footer removed */}
     </div>
   );
 };

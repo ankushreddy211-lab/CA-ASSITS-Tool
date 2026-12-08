@@ -5,7 +5,7 @@ import datetime
 
 class IngestionManifest(BaseModel):
     report_id: str
-    client_id: str
+    client_id: Optional[str] = None
     financial_year: str
     audit_type: str
     source_file: str

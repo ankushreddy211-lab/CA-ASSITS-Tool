@@ -219,7 +219,7 @@ const AuditResults = () => {
     }
     
     if (!reportId) {
-      navigate("/clients");
+      navigate("/dashboard");
       return;
     }
     
@@ -481,15 +481,15 @@ const AuditResults = () => {
                 <div className="flex gap-8 text-sm font-semibold text-slate-800">
                    <div>
                      <span className="text-[9px] text-slate-400 block uppercase tracking-wider">Client Name</span>
-                     <span className="font-mono">{stats.filename}</span>
+                     <span className="font-mono">{data?.report?.client_name || stats.filename}</span>
                    </div>
                    <div>
                      <span className="text-[9px] text-slate-400 block uppercase tracking-wider">Financial Year</span>
-                     <span>2024-25</span>
+                     <span>{data?.report?.financial_year || "2024-25"}</span>
                    </div>
                    <div>
                      <span className="text-[9px] text-slate-400 block uppercase tracking-wider">Audit Type</span>
-                     <span>Tax Audit</span>
+                     <span>{data?.report?.audit_type || "Tax Audit"}</span>
                    </div>
                    <div>
                      <span className="text-[9px] text-slate-400 block uppercase tracking-wider">Source</span>
@@ -557,50 +557,6 @@ const AuditResults = () => {
             </Card>
           </div>
 
-          {/* BANK VERIFICATION ENGINE */}
-          <Card className="mb-6 border border-slate-200 bg-white shadow-sm rounded-xl overflow-hidden flex flex-col">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-blue-600" />
-                <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">Bank Verification & Reconciliation</h3>
-              </div>
-              <span className="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[9px] uppercase font-bold tracking-wider">Enterprise Evidence Module</span>
-            </div>
-            <div className="p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
-              
-              {/* Upload & Actions */}
-              <div className="col-span-1 flex flex-col gap-3">
-                <Button className="w-full justify-center font-bold text-xs h-10 bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm">
-                   <Upload className="w-4 h-4 mr-2" /> Upload Bank Statement
-                </Button>
-                <Button variant="outline" className="w-full justify-between font-bold text-xs h-10 border-slate-200 text-slate-700 hover:bg-slate-50 transition-all">
-                   <span className="flex items-center gap-2"><Settings className="w-4 h-4 text-slate-500"/> Run Verification</span>
-                </Button>
-              </div>
-
-              {/* KPIs */}
-              <div className="col-span-3 grid grid-cols-3 gap-6 divide-x divide-slate-100">
-                <div className="flex flex-col pl-6">
-                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Coverage</span>
-                   <span className="text-3xl font-black text-slate-900 font-mono">0.0%</span>
-                </div>
-                <div className="flex flex-col pl-6">
-                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Pending Items</span>
-                   <span className="text-3xl font-black text-slate-900 font-mono">0</span>
-                </div>
-                <div className="flex flex-col pl-6 gap-2 justify-center">
-                   <Button variant="ghost" className="w-full justify-between font-bold text-xs h-8 text-blue-600 hover:text-blue-700 hover:bg-blue-50">
-                     View Bank Evidence <ChevronRight className="w-3 h-3"/>
-                   </Button>
-                   <Button variant="ghost" className="w-full justify-between font-bold text-xs h-8 text-blue-600 hover:text-blue-700 hover:bg-blue-50">
-                     Download BRS <FileDown className="w-3 h-3"/>
-                   </Button>
-                </div>
-              </div>
-
-            </div>
-          </Card>
-
           {/* ENGINE DIAGNOSTICS */}
           <details className="mb-8 group border border-slate-200 bg-white shadow-sm rounded-xl">
              <summary className="p-4 flex items-center justify-between cursor-pointer list-none bg-slate-50 rounded-t-xl group-open:border-b border-slate-200">
@@ -657,7 +613,6 @@ const AuditResults = () => {
                  { name: "Normalization", status: "completed" },
                  { name: "Ledger Mapping", status: "completed" },
                  { name: "Rule Evaluation", status: "completed" },
-                 { name: "Evidence", status: "completed" },
                  { name: "Metrics", status: "completed" },
                  { name: "Partner Review", status: violations.every((v: any) => v.verification_status === 'verified' || v.verification_status === 'ignored') ? "completed" : "current" },
                  { name: "Report Generation", status: "pending" }

@@ -1,67 +1,50 @@
-import { Shield, FileText, BarChart3, Clock, Database, FileSpreadsheet } from "lucide-react";
+import { Shield, FileText, Zap } from "lucide-react";
 
 const complianceFeatures = [
   {
-     OrcIcon: Shield,
-    title: "Statutory Risk Engine",
-    description: "Algorithmic screening rules built to flag non-compliance parameters across Section 269ST, 40A(3), and domestic TDS provisions.",
+    OrcIcon: Zap,
+    title: "Catch Tax Violations Instantly",
+    description: "Our rule-based engine flags non-compliance across Section 269ST, 40A(3), and TDS provisions the second you upload.",
+  },
+  {
+    OrcIcon: Shield,
+    title: "Skip the Spreadsheet Grind",
+    description: "No more line-by-line scanning. We surface exactly what needs your attention, saving hours of manual review.",
   },
   {
     OrcIcon: FileText,
-    title: "Audit Resolution Vault",
-    description: "Append validation notes and working notes directly to flagged exceptions with secure state preservation.",
-  },
-  {
-    OrcIcon: BarChart3,
-    title: "Consolidated Register",
-    description: "Centralized oversight view tracking aggregate turnover boundaries, processed exceptions, and tax risk metrics across client groups.",
-  },
-  {
-    OrcIcon: Clock,
-    title: "Optimized Review Timelines",
-    description: "Bypass manual line-by-line spreadsheet vertical scanning. Surfaces exception parameters for partner-level validation instantly.",
-  },
-  {
-    OrcIcon: Database,
-    title: "Collaborative Review Workspace",
-    description: "Multi-user access control mapping assignments cleanly across articled assistants, managers, and partners synchronously.",
-  },
-  {
-    OrcIcon: FileSpreadsheet,
-    title: "Professional Working Papers",
-    description: "Generate compliant, structured executive summaries and technical documentation packs in standardized Excel and PDF configurations.",
+    title: "1-Click Ready Reports",
+    description: "Generate compliant, structured executive summaries and technical documentation packs instantly.",
   },
 ];
 
 const FeaturesSection = () => {
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-muted/20 border-t">
       <div className="container mx-auto px-4">
         
-        {/* Authoritative Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-4 tracking-tight uppercase">
-            Automated Tax Audit Review Engine
+          <h2 className="text-3xl md:text-5xl font-black text-foreground mb-4 tracking-tighter uppercase">
+            Work <span className="text-primary">Smarter.</span>
           </h2>
-          <p className="text-base text-muted-foreground font-normal">
-            Automate manual ledger processing gridlocks. Focus on professional risk validation and disclosure compilation.
+          <p className="text-lg text-muted-foreground font-medium">
+            Focus on what matters. We handle the heavy lifting of ledger processing.
           </p>
         </div>
 
-        {/* Feature Presentation Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {complianceFeatures.map((feat, index) => (
             <div
               key={index}
-              className="group bg-card rounded-xl p-8 shadow-sm hover:shadow-md transition-all duration-300 border border-border hover:border-primary/20"
+              className="group bg-card rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-border hover:border-primary/20 text-center flex flex-col items-center"
             >
-              <div className="w-12 h-12 rounded-lg bg-primary/5 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
-                <feat.OrcIcon className="w-6 h-6 text-primary group-hover:text-white transition-colors" />
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
+                <feat.OrcIcon className="w-8 h-8 text-primary group-hover:text-white transition-colors" />
               </div>
-              <h3 className="text-lg font-bold text-foreground mb-2 tracking-tight">
+              <h3 className="text-xl font-black text-foreground mb-3 uppercase tracking-wide">
                 {feat.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed text-sm font-normal">
+              <p className="text-muted-foreground leading-relaxed text-sm font-medium">
                 {feat.description}
               </p>
             </div>

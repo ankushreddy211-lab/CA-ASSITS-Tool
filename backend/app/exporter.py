@@ -627,25 +627,33 @@ def generate_comprehensive_memo_pdf(findings: List[Dict[str, Any]], metadata: Di
 # ⚙️ COMPONENT 3: LIVE RE-ENGINEERED ROUTING CONTROLLERS
 # =========================================================================
 
-from reporting.report_engine import generate_report
-def get_supabase():
-    import os
-    from supabase import create_client
-    return create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
+from app.deps import get_supabase
 import io
+import pandas as pd
+from openpyxl import Workbook
 
 @router.post("/pdf")
 async def export_pdf(payload: dict):
     try:
+        findings = payload.get("findings_data", [])
+        metadata = payload.get("metadata_data", {})
         report_id = payload.get("report_id")
-        if not report_id:
-            raise ValueError("report_id missing in payload")
-            
-        supabase = get_supabase()
-        pdf_bytes, manifest = generate_report(report_id, "EXECUTIVE_SUMMARY", "PDF", supabase)
         
-        base_name = payload.get("metadata_data", {}).get("filename", "Audit_Report").split(".")[0]
-        return StreamingResponse(io.BytesIO(pdf_bytes), media_type="application/pdf", headers={"Content-Disposition": f"attachment; filename={base_name}_Summary.pdf", "X-Manifest-Hash": manifest["payload_hash"]})
+        supabase = get_supabase()
+        if not findings and report_id:
+            res = supabase.table("audit_violations").select("*").eq("report_id", report_id).execute()
+            findings = res.data or []
+            rep = supabase.table("audit_reports").select("*").eq("id", report_id).execute()
+            if rep.data:
+                metadata = rep.data[0]
+                
+        pdf_bytes = generate_pdf_report(findings, metadata)
+        base_name = metadata.get("filename", "Audit_Report").split(".")[0]
+        return StreamingResponse(
+            io.BytesIO(pdf_bytes),
+            media_type="application/pdf",
+            headers={"Content-Disposition": f"attachment; filename={base_name}_Summary.pdf"}
+        )
     except Exception as e:
         logger.error(f"PDF Summary Export Crash: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -653,22 +661,74 @@ async def export_pdf(payload: dict):
 @router.post("/pdf-memo")
 async def export_comprehensive_memo(payload: dict):
     try:
+        findings = payload.get("findings_data", [])
+        metadata = payload.get("metadata_data", {})
         report_id = payload.get("report_id")
-        if not report_id:
-            raise ValueError("report_id missing in payload")
-            
-        supabase = get_supabase()
-        pdf_bytes, manifest = generate_report(report_id, "COMPREHENSIVE_MEMO", "PDF", supabase)
         
-        base_name = payload.get("metadata_data", {}).get("filename", "Audit_Report").split(".")[0]
-        return StreamingResponse(io.BytesIO(pdf_bytes), media_type="application/pdf", headers={"Content-Disposition": f"attachment; filename={base_name}_Memo.pdf", "X-Manifest-Hash": manifest["payload_hash"]})
+        supabase = get_supabase()
+        if not findings and report_id:
+            res = supabase.table("audit_violations").select("*").eq("report_id", report_id).execute()
+            findings = res.data or []
+            rep = supabase.table("audit_reports").select("*").eq("id", report_id).execute()
+            if rep.data:
+                metadata = rep.data[0]
+                
+        pdf_bytes = generate_comprehensive_memo_pdf(findings, metadata)
+        base_name = metadata.get("filename", "Audit_Report").split(".")[0]
+        return StreamingResponse(
+            io.BytesIO(pdf_bytes),
+            media_type="application/pdf",
+            headers={"Content-Disposition": f"attachment; filename={base_name}_Memo.pdf"}
+        )
     except Exception as e:
         logger.error(f"Technical Memo Export Crash: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/excel")
 async def export_excel(payload: dict):
-    raise HTTPException(status_code=501, detail="Excel Export temporarily disabled due to corrupted file segment")
+    try:
+        findings = payload.get("findings_data", [])
+        metadata = payload.get("metadata_data", {})
+        report_id = payload.get("report_id")
+        
+        supabase = get_supabase()
+        if not findings and report_id:
+            res = supabase.table("audit_violations").select("*").eq("report_id", report_id).execute()
+            findings = res.data or []
+            rep = supabase.table("audit_reports").select("*").eq("id", report_id).execute()
+            if rep.data:
+                metadata = rep.data[0]
+
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Audit Findings"
+        
+        headers = ["Section", "Ledger Name", "Amount", "Tax Impact", "Risk Level", "Reasoning"]
+        ws.append(headers)
+        
+        for item in findings:
+            ws.append([
+                item.get("section", ""),
+                item.get("ledger_name", ""),
+                float(item.get("amount", 0.0) or 0.0),
+                float(item.get("tax_impact", 0.0) or 0.0),
+                item.get("risk_level", ""),
+                item.get("statutory_reasoning", item.get("reasoning_summary", ""))
+            ])
+            
+        output = io.BytesIO()
+        wb.save(output)
+        output.seek(0)
+        
+        base_name = metadata.get("filename", "Audit_Report").split(".")[0]
+        return StreamingResponse(
+            output,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            headers={"Content-Disposition": f"attachment; filename={base_name}_Findings.xlsx"}
+        )
+    except Exception as e:
+        logger.error(f"Excel Export Crash: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 # =========================================================================
 # 📄 COMPONENT 4: BANK RECONCILIATION EXPORTER (BRS)

@@ -12,7 +12,7 @@ export const useDashboardData = (reportId: string | null) => {
         supabase.from('audit_violations').select('*').eq('report_id', reportId).order('amount', { ascending: false }).limit(200),
         supabase.from('audit_metrics_snapshots').select('*').eq('report_id', reportId).order('created_at', { ascending: false }).limit(1).maybeSingle(),
         supabase.auth.getSession().then(({ data: { session } }) => 
-          fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:54545'}/audit/${reportId}/rule-executions`, {
+          fetch(`${import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'}/audit/${reportId}/rule-executions`, {
             headers: session?.access_token ? { 'Authorization': `Bearer ${session.access_token}` } : {}
           }).then(res => res.ok ? res.json() : null).catch(() => null)
         )

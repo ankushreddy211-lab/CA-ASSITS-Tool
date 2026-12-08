@@ -34,3 +34,10 @@ __pycache__/
 *.pyo
 venv/
 .venv/
+
+# Local Database & Uploads
+*.db
+*.sqlite
+*.sqlite3
+tmp_uploads/
+tmp_storage/

@@ -128,11 +128,7 @@ const Dashboard = () => {
             </div>
 
             <div className="flex gap-3">
-              <Link to="/clients">
-                <Button variant="outline" className="font-black text-[10px] h-11 px-5 border-2 rounded-2xl bg-white shadow-sm hover:border-primary transition-all">
-                  <Users className="w-3.5 h-3.5 mr-2" /> CLIENT DIRECTORY
-                </Button>
-              </Link>
+              {/* Client Directory button removed */}
               <Link to="/upload">
                 <Button variant="default" className="bg-[#4318FF] hover:bg-[#3311CC] shadow-md shadow-[#4318FF]/20 rounded-xl px-6 font-semibold h-11">
                   <Plus className="w-4 h-4 mr-2" /> NEW AUDIT ENGAGEMENT
@@ -158,14 +154,8 @@ const Dashboard = () => {
                 Quick Actions
               </h2>
               <div className="space-y-3 relative z-10">
-                <Button variant="secondary" className="w-full justify-start h-12 bg-white/10 hover:bg-white/20 text-white border-none rounded-xl font-bold" onClick={() => navigate('/clients')}>
-                  <Users className="w-4 h-4 mr-3 text-blue-400" /> Onboard New Client
-                </Button>
                 <Button variant="secondary" className="w-full justify-start h-12 bg-white/10 hover:bg-white/20 text-white border-none rounded-xl font-bold" onClick={() => navigate('/upload')}>
                   <FileSpreadsheet className="w-4 h-4 mr-3 text-emerald-400" /> Upload Audit Ledger
-                </Button>
-                <Button variant="secondary" className="w-full justify-start h-12 bg-white/10 hover:bg-white/20 text-white border-none rounded-xl font-bold" onClick={() => navigate('/reconciliation/new')}>
-                  <TrendingUp className="w-4 h-4 mr-3 text-amber-400" /> Run Bank Reconciliation
                 </Button>
               </div>
             </Card>
@@ -201,7 +191,7 @@ const Dashboard = () => {
                           <TableCell className="text-xs text-slate-500">{formatDate(work.updated_at)}</TableCell>
                           <TableCell className="text-right px-6">
                             <Button size="sm" variant="ghost" className="text-primary font-bold text-[10px] uppercase h-8 hover:bg-primary/10" onClick={() => {
-                              if (work.status === 'awaiting_mapping') navigate(`/ledger-mapping`);
+                              if (work.status === 'awaiting_mapping') navigate(`/mapping/${work.id}`);
                               else if (work.status === 'scanning' || work.status === 'processing') navigate(`/audit-results/${work.id}`);
                               else navigate(`/audit-results/${work.id}`);
                             }}>
@@ -246,7 +236,7 @@ const Dashboard = () => {
                     <TableBody>
                       {recentAudits.map((audit) => (
                         <TableRow key={audit.id} className="border-b border-slate-50 group hover:bg-slate-50/50 cursor-pointer" onClick={() => {
-                              if (audit.status === 'awaiting_mapping') navigate(`/ledger-mapping`);
+                              if (audit.status === 'awaiting_mapping') navigate(`/mapping/${audit.id}`);
                               else if (audit.status === 'scanning' || audit.status === 'processing') navigate(`/audit-results/${audit.id}`);
                               else navigate(`/audit-results/${audit.id}`);
                         }}>
@@ -273,54 +263,7 @@ const Dashboard = () => {
               </div>
             </Card>
 
-            {/* Recent Clients */}
-            <Card className="border-none shadow-xl shadow-slate-200/50 rounded-[2rem] bg-white overflow-hidden">
-              <div className="p-6 border-b border-slate-50 flex items-center justify-between">
-                <h2 className="text-lg font-black uppercase italic text-slate-800 flex items-center gap-2">
-                  <Users className="w-5 h-5 text-primary" /> Recent Clients
-                </h2>
-                <Link to="/clients" className="text-[10px] font-bold text-primary uppercase hover:underline">View All</Link>
-              </div>
-              <div className="p-0">
-                {loading ? (
-                  <div className="p-8 text-center text-slate-400 text-sm">Loading clients...</div>
-                ) : recentClients.length > 0 ? (
-                  <Table>
-                    <TableHeader className="bg-slate-50/50">
-                      <TableRow className="border-none">
-                        <TableHead className="text-[10px] font-black uppercase px-6">Client Name</TableHead>
-                        <TableHead className="text-[10px] font-black uppercase">PAN</TableHead>
-                        <TableHead className="text-[10px] font-black uppercase">Audits</TableHead>
-                        <TableHead className="text-[10px] font-black uppercase text-right px-6"></TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {recentClients.map((client) => (
-                        <TableRow key={client.id} className="border-b border-slate-50 group hover:bg-slate-50/50 cursor-pointer" onClick={() => navigate(`/clients/${client.id}`)}>
-                          <TableCell className="px-6 py-3">
-                            <div className="font-bold text-sm text-slate-800">{client.name}</div>
-                            <div className="text-[10px] text-slate-400 font-mono uppercase">{client.entity_type}</div>
-                          </TableCell>
-                          <TableCell className="text-xs font-mono font-bold text-slate-600">{client.pan_number}</TableCell>
-                          <TableCell className="text-xs font-bold text-slate-600">
-                            <span className="bg-slate-100 px-2 py-0.5 rounded-full">{client.audit_count}</span>
-                          </TableCell>
-                          <TableCell className="text-right px-6">
-                            <Button size="icon" variant="ghost" className="h-8 w-8 rounded-full">
-                              <ArrowRight className="w-4 h-4 text-slate-400" />
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                ) : (
-                  <div className="p-8 text-center">
-                    <p className="text-slate-400 text-sm font-bold">No clients onboarded</p>
-                  </div>
-                )}
-              </div>
-            </Card>
+            {/* Recent Clients card removed */}
           </div>
           
         </div>
